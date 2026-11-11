@@ -1,8 +1,42 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: Googlebot
+Allow: /
+Disallow: /delete-account
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /delete-account
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /delete-account
+
+User-agent: GPTBot
+Allow: /
+Disallow: /delete-account
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /delete-account
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /delete-account
+
+User-agent: Applebot
+Allow: /
+Disallow: /delete-account
+
+User-agent: Bingbot
+Allow: /
+Disallow: /delete-account
+
 User-agent: *
 Allow: /
 Disallow: /delete-account
 
-# Host directive (for Yandex)
+# Host directive
 Host: https://www.cruizr.in
 
+# Sitemap directive
 Sitemap: https://www.cruizr.in/sitemap.xml

@@ -111,8 +111,8 @@ function AboutPage() {
           <h1 className="font-heading text-5xl font-black leading-tight text-white md:text-7xl">
             Built by riders. <span className="text-gradient">For riders.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
-            CRUIZR started with a simple frustration: it's too hard to find people to ride with.
+          <p className="mx-auto mt-6 max-w-3xl text-lg text-white/80 leading-relaxed">
+            CRUIZR is an Indian motorcycle group riding and rider community app that helps motorcyclists discover riding partners, organize group rides, track convoy locations and communicate with fellow riders.
           </p>
         </div>
       </section>

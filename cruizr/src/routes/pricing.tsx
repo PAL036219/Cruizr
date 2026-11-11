@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, X, Globe, Crown, Siren, Map as MapIcon, Badge, Ticket, Rocket } from "lucide-react";
+import { Globe, Crown, Rocket } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { Reveal } from "../components/Reveal";
 import { StoreBadges } from "../components/StoreBadges";
@@ -7,10 +7,10 @@ import { StoreBadges } from "../components/StoreBadges";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "CRUIZR Pricing & Plans — Free Motorcycle App, Day Pass & Pro Features" },
+      { title: "CRUIZR Pricing & Plans — Free Motorcycle App & Pro Upgrades" },
       {
         name: "description",
-        content: "Explore CRUIZR pricing plans. Enjoy free cellular walkie-talkie and live group tracking, or upgrade to Pro for unlimited offline P2P mesh intercom, crash SOS, and offline state maps.",
+        content: "CRUIZR is 100% free during community launch. Enjoy live convoy GPS tracking, free voice intercom, and emergency rider safety alerts across India. Compare plans.",
       },
       {
         name: "keywords",
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/pricing")({
       { property: "og:title", content: "CRUIZR Pricing & Plans — Free Biker App & Pro Upgrades" },
       {
         property: "og:description",
-        content: "Start free with group tracking & cellular intercom. Upgrade for unlimited offline P2P mesh communication, crash SOS, and offline maps.",
+        content: "CRUIZR is currently 100% free for Indian riders and clubs. Live convoy tracking, free voice intercom, and rider safety features.",
       },
       { property: "og:url", content: "https://www.cruizr.in/pricing" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/3xuYR1aDiFRPPjvXP3CgYQXGxhr1/social-images/social-1783841341750-Cruizr_Logo.webp" },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@cruizrapp" },
       { name: "twitter:title", content: "CRUIZR Pricing & Plans — Free Biker App & Pro Upgrades" },
-      { name: "twitter:description", content: "Start free with group tracking & cellular intercom. Upgrade for unlimited offline P2P mesh communication." },
+      { name: "twitter:description", content: "CRUIZR is 100% free during community launch with live group tracking and hands-free voice intercom." },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/3xuYR1aDiFRPPjvXP3CgYQXGxhr1/social-images/social-1783841341750-Cruizr_Logo.webp" },
     ],
     links: [{ rel: "canonical", href: "https://www.cruizr.in/pricing" }],
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/pricing")({
               "@id": "https://www.cruizr.in/pricing#webpage",
               url: "https://www.cruizr.in/pricing",
               name: "CRUIZR Pricing & Plans — Free Motorcycle App & Pro Upgrades",
-              description: "Compare free and pro plans for CRUIZR motorcycle companion app.",
+              description: "CRUIZR is 100% free during our community launch. Compare free and pro features.",
               isPartOf: { "@id": "https://www.cruizr.in/#website" },
               breadcrumb: {
                 "@type": "BreadcrumbList",
@@ -63,6 +63,7 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
 });
 
+/*
 const features = [
   {
     name: "Walkie-Talkie (4G Cellular)",
@@ -114,6 +115,7 @@ const features = [
     expedition: { text: "Diamond Expedition Badge", icon: <Badge size={18} className="text-purple-400" /> },
   },
 ];
+*/
 
 function PricingPage() {
   return (

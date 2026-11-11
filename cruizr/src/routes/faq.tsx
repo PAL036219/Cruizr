@@ -17,17 +17,17 @@ const faqs = [
   {
     question: "What is CRUIZR?",
     answer:
-      "CRUIZR is a community app built for motorcycle riders in India. It helps you find rides, connect with riders and clubs, talk to your group with a built-in intercom, track trips live, and stay safe with SOS features.",
+      "CRUIZR is an Indian motorcycle group riding and rider community app that helps motorcyclists discover riding partners, organize group rides, track convoy locations and communicate with fellow riders.",
   },
   {
     question: "Is CRUIZR free to use?",
     answer:
-      "Yes, you can download CRUIZR and use its core features for free.",
+      "Yes. CRUIZR is currently 100% free to download and use for individual riders and motorcycle riding clubs across India during our launch phase.",
   },
   {
     question: "Is CRUIZR available on Android and iOS?",
     answer:
-      "CRUIZR is available on Android and iOS.",
+      "CRUIZR is available on Android via Google Play, and an iOS version is currently in development.",
   },
   {
     question: "Which cities in India does CRUIZR support?",

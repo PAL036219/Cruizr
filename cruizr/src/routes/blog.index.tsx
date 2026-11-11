@@ -4,7 +4,6 @@ import { useState, useMemo } from "react";
 import { Calendar, Clock, ArrowRight, BookOpen, Compass, Search } from "lucide-react";
 import matter from "gray-matter";
 import { Reveal } from "../components/Reveal";
-import { SectionHeading } from "../components/SectionHeading";
 
 export interface BlogPostSummary {
   slug: string;

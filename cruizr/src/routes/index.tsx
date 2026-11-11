@@ -45,30 +45,30 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CRUIZR — India's #1 Motorcycle App & Trip Planner | Group Rides, GPS & Free Intercom" },
+      { title: "CRUIZR | Motorcycle Group Riding, GPS Tracking & Rider Intercom" },
       {
         name: "description",
         content:
-          "CRUIZR is India's dedicated motorcycle companion app. Find riding partners, plan group rides, use free intercom, live GPS tracking, and crash SOS alerts across India.",
+          "Discover motorcycle riding partners, organize group rides, track your convoy live and communicate with fellow riders using CRUIZR, India's motorcycle group riding app.",
       },
       {
         name: "keywords",
         content:
-          "motorcycle app India, group motorcycle rides, motorcycle trip planner app, free motorcycle intercom app, motorcycle GPS tracker India, bike clubs India, rider safety app",
+          "motorcycle group riding app India, motorcycle GPS tracking, motorcycle intercom app, motorcycle convoy tracking, Indian motorcycle riding club, bike riders network India",
       },
-      { property: "og:title", content: "CRUIZR — India's #1 Motorcycle App & Trip Planner | Group Rides, GPS & Free Intercom" },
+      { property: "og:title", content: "CRUIZR | Motorcycle Group Riding, GPS Tracking & Rider Intercom" },
       {
         property: "og:description",
-        content: "CRUIZR is the ultimate motorcycle companion app & trip planner. Find riding partners, join motorbike clubs, plan group rides, use free intercom & live GPS tracking.",
+        content: "Discover motorcycle riding partners, organize group rides, track your convoy live and communicate with fellow riders using CRUIZR, India's motorcycle group riding app.",
       },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/3xuYR1aDiFRPPjvXP3CgYQXGxhr1/social-images/social-1783841341750-Cruizr_Logo.webp" },
-      { property: "og:image:alt", content: "CRUIZR Motorcycle App — India's #1 Group Ride Platform & Trip Planner" },
+      { property: "og:image:alt", content: "CRUIZR Motorcycle App — India's Motorcycle Group Riding & Tracking App" },
       { property: "og:url", content: "https://www.cruizr.in/" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "CRUIZR — India's #1 Motorcycle App & Trip Planner | Group Rides & Free Intercom" },
-      { name: "twitter:description", content: "Find riding partners, join motorbike clubs, plan offroad & monsoon rides, use free built-in intercom and live GPS tracking across India." },
+      { name: "twitter:title", content: "CRUIZR | Motorcycle Group Riding, GPS Tracking & Rider Intercom" },
+      { name: "twitter:description", content: "Discover motorcycle riding partners, organize group rides, track your convoy live and communicate with fellow riders using CRUIZR, India's motorcycle group riding app." },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/3xuYR1aDiFRPPjvXP3CgYQXGxhr1/social-images/social-1783841341750-Cruizr_Logo.webp" },
     ],
     links: [{ rel: "canonical", href: "https://www.cruizr.in/" }],
@@ -82,8 +82,8 @@ export const Route = createFileRoute("/")({
               "@type": "WebPage",
               "@id": "https://www.cruizr.in/#webpage",
               url: "https://www.cruizr.in/",
-              name: "CRUIZR — India's #1 Motorcycle App & Trip Planner | Group Rides, GPS & Free Intercom",
-              description: "India's #1 motorcycle companion app & trip planner. Find riding partners, join motorbike clubs, plan group rides, use free intercom and live GPS tracking across India.",
+              name: "CRUIZR | Motorcycle Group Riding, GPS Tracking & Rider Intercom",
+              description: "Discover motorcycle riding partners, organize group rides, track your convoy live and communicate with fellow riders using CRUIZR, India's motorcycle group riding app.",
               isPartOf: { "@id": "https://www.cruizr.in/#website" },
               about: { "@id": "https://www.cruizr.in/#app" },
               primaryImageOfPage: {
@@ -96,82 +96,90 @@ export const Route = createFileRoute("/")({
               mainEntity: [
                 {
                   "@type": "Question",
-                  name: "What is the best app for motorbike clubs and organizing group motorcycle rides?",
+                  name: "What is CRUIZR?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "CRUIZR is the best app for motorbike clubs and group motorcycle rides in India. It replaces scattered WhatsApp groups with a unified platform offering built-in intercom voice communication, live GPS tracking for every member, OTP rider verification, and safety features like crash alerts and emergency SOS.",
+                    text: "CRUIZR is an Indian motorcycle group riding and rider community app that helps motorcyclists discover riding partners, organize group rides, track convoy locations and communicate with fellow riders.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "How can riders find offriding rides, offroad trails, and adventure rides near me?",
+                  name: "What is the best group bike riding app in India?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "CRUIZR makes finding motorcycle rides near you and offroad adventures simple. Filter rides by terrain, bike type (adventure, dirt, sport, cruiser), and pace. Whether you are searching for offroad trails in Pune, monsoon bike rides in Mumbai, weekend trips in Bangalore, or Ladakh expeditions, CRUIZR connects you with local riders instantly.",
+                    text: "CRUIZR is India's dedicated motorcycle group riding and tracking app. It provides live GPS convoy tracking, free hands-free rider voice intercom, emergency SOS with crash alerts, and structured riding club management.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "What makes CRUIZR the best app for rider safety and group communication?",
+                  name: "Can I track my friends during a motorcycle ride?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "CRUIZR prioritizes safety with real-time GPS tracking so no one gets left behind, free built-in intercom voice communication (no hardware needed), automatic crash detection alerts, one-tap emergency SOS with location sharing, and OTP verification that confirms rider presence at meetups.",
+                    text: "Yes. CRUIZR's live convoy map displays real-time GPS locations of all participating riders on a single screen. Lead riders, sweep riders, and convoy members can monitor distances, pace, and stops instantly.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "Is there a dedicated app for women motorcycle riders in India?",
+                  name: "Does CRUIZR have a motorcycle intercom?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Yes, CRUIZR has a dedicated women-only ride mode. Women motorcycle riders in India can create rides visible only to other women — men cannot join, request, or see the live location. Connect with India's female riders network in Bangalore, Mumbai, Pune, Chennai, Delhi NCR, and Hyderabad.",
+                    text: "Yes. CRUIZR includes a free built-in motorcycle intercom with hands-free VOX voice activation and multi-channel support that works with your standard Bluetooth earbuds or helmet speakers without requiring costly proprietary hardware.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "How does CRUIZR support seasonal rides like monsoon, winter, and Ladakh expeditions?",
+                  name: "Can I create private motorcycle group rides?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "CRUIZR organizes seasonal ride categories including monsoon bike rides, Ladakh motorcycle expeditions, Himachal Pradesh tours, winter cruises, and summer highway runs. The community provides weather alerts, road hazard reports, and live safety updates for all conditions.",
+                    text: "Yes. CRUIZR allows ride leaders to create private, invite-only group rides with secure 6-digit access codes or OTP meetup verification so only authorized riders can view convoy locations and join the voice channel.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "Is there a free motorcycle intercom app that works without expensive hardware?",
+                  name: "How can I find motorcycle riding partners?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Yes! CRUIZR includes a completely free built-in motorcycle intercom. Unlike expensive Bluetooth Cardo or Sena headsets, CRUIZR lets your entire group communicate hands-free using just your phone and standard earbuds. It works over internet in cities and uses mesh networking in dead zones.",
+                    text: "CRUIZR connects you with riders in your city filtered by bike model, pace, riding style, and terrain preference (highway touring, off-road trails, weekend breakfast runs, or city cruising).",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "How does CRUIZR work as a motorcycle trip planner app?",
+                  name: "Is CRUIZR free?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "CRUIZR is the ultimate motorcycle trip planner app for long-distance highway tours, offroad trails, and weekend group rides. It helps you design detailed route itineraries, mark fuel & rest stops, share maps instantly with your group, and monitor live GPS positions so no rider gets lost.",
+                    text: "Yes. CRUIZR is currently 100% free to download and use for individual riders and motorcycle riding clubs across India during our launch phase.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "Is CRUIZR also known as Cruizer, Cruzr, or Cruiz?",
+                  name: "Does CRUIZR support offline maps?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Yes! Whether you spell it CRUIZR, Cruizer, Cruzr, Cruiz, or Cruzrs, CRUIZR is the official motorcycle trip planner and group ride app built for Indian riders and global motorbike clubs.",
+                    text: "Yes. CRUIZR allows riders to download regional vector maps over Wi-Fi so route navigation and waypoint guidance remain accessible even when mobile data drops in remote ghats or Himalayan passes.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "Can CRUIZR be used for e-bikes, electric motorcycles, and club discounts?",
+                  name: "How do I join a motorcycle riding club?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Yes! CRUIZR supports all two-wheeler enthusiasts including e-bikes, electric motorcycles, dirt bikes, and classic cruisers. CRUIZR is free for individual riders, e-bike groups, and offers special verified club features and military community recognition.",
+                    text: "You can explore verified public and regional motorcycle clubs in CRUIZR, submit a join request, interact on club message boards, and participate in organized weekend convoys.",
                   },
                 },
                 {
                   "@type": "Question",
-                  name: "Which major cities and states in India are supported by CRUIZR?",
+                  name: "Is CRUIZR available on Android?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "CRUIZR supports riding communities nationwide across Bangalore, Mumbai, Pune, Hyderabad, Chennai, Delhi NCR, Kolkata, Goa, Jaipur, and states including Karnataka, Maharashtra, Telangana, Tamil Nadu, Rajasthan, Kerala, Goa, Himachal Pradesh, Uttarakhand, and Jammu & Kashmir for Ladakh riders.",
+                    text: "Yes. CRUIZR is available on Android via Google Play, with iOS support in active development.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "How does CRUIZR protect rider location information?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Location tracking is active strictly during scheduled or ongoing rides and is shared only with confirmed members of your ride convoy or club. Riders have full privacy control to end location broadcasting at any time.",
                   },
                 },
               ],
@@ -254,22 +262,27 @@ function Home() {
               style={{ animation: "fade-in 0.8s ease-out both" }}
             >
               <span className="flex h-2 w-2 rounded-full bg-[var(--orange)] animate-pulse" />
-              <span>Limited Early Access</span>
+              <span>India's Motorcycle Group Riding App</span>
               <span className="text-white/40">•</span>
-              <span className="text-white font-semibold">Free PRO Membership for First 200 Riders</span>
+              <span className="text-white font-semibold">Never Cruise Alone</span>
             </div>
             <h1
-              className="mt-7 font-heading text-5xl font-black leading-[.95] tracking-[-.06em] text-white sm:text-6xl md:text-8xl lg:text-[6.7rem]"
+              className="mt-7 font-heading text-4xl font-black leading-[1.0] tracking-[-.04em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
               style={{ animation: "fade-up 0.9s ease-out 0.1s both" }}
             >
-              Find your <span className="text-gradient">ride</span>.<br />
-              Find your people.
+              India's Motorcycle Group Riding & Tracking App
             </h1>
             <p
-              className="mt-7 max-w-xl text-base leading-relaxed text-white/70 md:text-lg lg:text-xl"
+              className="mt-5 text-xl font-bold tracking-tight text-[var(--orange)] sm:text-2xl"
+              style={{ animation: "fade-up 0.9s ease-out 0.2s both" }}
+            >
+              “Find Your Ride. Find Your People.”
+            </p>
+            <p
+              className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg"
               style={{ animation: "fade-up 0.9s ease-out 0.25s both" }}
             >
-              The all-in-one home for rides, real-time maps, and the people who make every kilometre worth it.
+              Find your riding crew, organize motorcycle group rides, track your convoy live and stay connected with built-in rider communication. CRUIZR brings motorcycle communities, group ride coordination, GPS tracking and rider communication together in one platform.
             </p>
 
             {/* EARLY ADOPTER PERK CALLOUT */}
@@ -305,6 +318,55 @@ function Home() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* WHAT IS CRUIZR */}
+      <section className="relative overflow-hidden bg-[#111C2E] text-white py-16 md:py-24 border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <Reveal>
+            <div className="grid gap-10 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-8">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[var(--orange)]/15 border border-[var(--orange)]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[var(--orange)]">
+                  What is CRUIZR?
+                </span>
+                <h2 className="mt-4 font-heading text-3xl font-black md:text-5xl tracking-tight text-white">
+                  The Complete Operating System for <span className="text-gradient">Motorcycle Group Riding</span>
+                </h2>
+                <p className="mt-5 text-base md:text-lg text-white/80 leading-relaxed">
+                  <strong>CRUIZR is an Indian motorcycle group riding and rider community app</strong> that helps motorcyclists discover riding partners, organize group rides, track convoy locations and communicate with fellow riders.
+                </p>
+                <p className="mt-4 text-sm md:text-base text-white/70 leading-relaxed">
+                  Instead of juggling chaotic WhatsApp groups, unreliable phone calls, and expensive external Bluetooth headsets, CRUIZR unifies route planning, live multi-rider GPS tracking, hands-free group intercom, and rider safety tools into one seamless mobile experience engineered specifically for Indian roads.
+                </p>
+              </div>
+              <div className="md:col-span-4 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
+                <h3 className="font-heading text-lg font-bold text-white mb-3">Core Pillars</h3>
+                <ul className="space-y-3 text-sm text-white/80">
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-[var(--orange)] shrink-0" />
+                    <span>Live GPS Convoy Tracking</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-[var(--orange)] shrink-0" />
+                    <span>Free Hands-Free Intercom</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-[var(--orange)] shrink-0" />
+                    <span>Motorcycle Clubs & Communities</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-[var(--orange)] shrink-0" />
+                    <span>Rider Safety & Emergency SOS</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-[var(--orange)] shrink-0" />
+                    <span>Offline Maps for Low-Signal Routes</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -619,6 +681,95 @@ function Home() {
         </div>
       </section>
 
+      {/* REAL RIDER TESTIMONIALS */}
+      <section className="bg-background py-16 md:py-24 border-b border-border">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Community Voices"
+              title={<>Real Experiences from <span className="text-gradient">Indian Motorcyclists</span></>}
+              subtitle="Riders from Bangalore, Delhi NCR, Mumbai, and Pune share why CRUIZR changes convoy coordination."
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                name: "Vikram S.",
+                club: "Royal Enfield Himalayan Rider, Bengaluru",
+                quote: "On weekend breakfast rides to Nandi Hills and Kolar, someone would inevitably miss a turn. With CRUIZR's live convoy map and intercom, nobody gets left behind, and the Lead knows exactly where the Tail is at every moment.",
+              },
+              {
+                name: "Rohan M.",
+                club: "Western Ghats Adventure Club, Pune",
+                quote: "Tamhini Ghat has notorious cellular dead zones during monsoon runs. Having downloadable offline route maps and convoy role management makes organizing 15+ bike convoys stress-free.",
+              },
+              {
+                name: "Pooja K.",
+                club: "Solo & Group Highway Tourer, Delhi NCR",
+                quote: "The women-only ride option and instant SOS location beacon give immense peace of mind on long highway stretches across Delhi-Jaipur and Chandigarh runs.",
+              },
+            ].map((t, idx) => (
+              <Reveal key={t.name} delay={idx * 100}>
+                <div className="flex h-full flex-col justify-between rounded-3xl border border-border bg-[#f7f7fb] p-7 shadow-sm">
+                  <p className="text-sm md:text-base leading-relaxed text-muted-foreground italic">
+                    “{t.quote}”
+                  </p>
+                  <div className="mt-6 border-t border-border/60 pt-4">
+                    <p className="font-heading font-bold text-foreground text-base">{t.name}</p>
+                    <p className="text-xs text-[var(--orange)] font-semibold mt-0.5">{t.club}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* HOW CRUIZR WORKS */}
+      <section className="bg-dark text-white py-16 md:py-24 border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Simple 4-Step Process"
+              title={<>How CRUIZR <span className="text-gradient">Works</span></>}
+              subtitle="From planning your route to safely finishing at the final dhaba stop."
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-4">
+            {[
+              {
+                step: "01",
+                title: "Create or Discover a Ride",
+                desc: "Set your departure point, route waypoints, destination, and pace. Choose public to invite local riders, or private with a 6-digit access code.",
+              },
+              {
+                step: "02",
+                title: "Assign Convoy Roles",
+                desc: "Assign your Ride Lead to set pace and Tail Sweeper to assist trailing bikes. Everyone sees their designated role on the map.",
+              },
+              {
+                step: "03",
+                title: "Ride in Sync",
+                desc: "Turn on voice intercom with hands-free VOX. Track real-time GPS positions of every convoy member without having to pull over.",
+              },
+              {
+                step: "04",
+                title: "Log & Share Stories",
+                desc: "Automatically record route distance, speed, and photos. Celebrate your weekly leaderboard position with our community on Instagram Reels.",
+              },
+            ].map((s, idx) => (
+              <Reveal key={s.step} delay={idx * 100}>
+                <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md h-full">
+                  <div className="text-3xl font-black text-[var(--orange)]">{s.step}</div>
+                  <h3 className="mt-3 font-heading text-lg font-bold text-white">{s.title}</h3>
+                  <p className="mt-2 text-xs md:text-sm text-white/70 leading-relaxed">{s.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQ SECTION */}
       <section className="bg-background py-16 md:py-32">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
@@ -639,73 +790,100 @@ function Home() {
               <Accordion type="single" collapsible className="w-full space-y-4">
                 <AccordionItem value="item-1" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    What is the best app for motorbike clubs and group motorcycle rides?
+                    What is CRUIZR?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    CRUIZR is built to be the ultimate app for motorbike clubs and group rides. By replacing scattered WhatsApp chats, CRUIZR acts as a unified platform where communities can schedule events, monitor rider safety, enforce accountability, and use hands-free intercom communication on the go.
+                    CRUIZR is an Indian motorcycle group riding and rider community app that helps motorcyclists discover riding partners, organize group rides, track convoy locations and communicate with fellow riders.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-2" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    How do riders find offriding rides, offroad trails, and adventure rides?
+                    What is the best group bike riding app in India?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    CRUIZR makes finding offriding rides and offroad trials simple. You can easily filter upcoming rides by terrain, pace, and bike type. Whether you are looking for dirt trails in Pune, weekend adventure trips in Bangalore, or monsoon bike rides in Mumbai, CRUIZR connects you to local enthusiasts who match your vibe.
+                    CRUIZR is built specifically for Indian motorcyclists and bike clubs. It replaces fragmented WhatsApp chats with real-time GPS convoy tracking, free hands-free intercom voice communication, emergency crash alerts, and structured ride management.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-3" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    How does CRUIZR ensure rider safety and group tracking?
+                    Can I track my friends during a motorcycle ride?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    Rider safety and accountability are core to CRUIZR. The app features a live group GPS tracker to ensure no one gets lost, automatic crash alerts, emergency SOS triggers, and a unique meetup verification system. These tools help groups ride safely on highways, off-road trails, and city streets.
+                    Yes. CRUIZR's live convoy radar displays real-time GPS positions of every rider in your pack on a shared screen, alerting you if someone falls behind or takes an incorrect fork.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-4" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    Is there an app feature specifically for women motorcycle riders in India?
+                    Does CRUIZR have a motorcycle intercom?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    Yes. CRUIZR is dedicated to fostering a safe, inclusive environment. Female bikers can create and discover women-only bike rides, connect with local networks, and access enhanced safety features. It is the premier platform to meet and coordinate with women motorcycle rider communities in cities like Delhi NCR, Bangalore, Pune, Chennai, and Hyderabad.
+                    Yes. CRUIZR includes a free built-in intercom. It supports hands-free VOX voice activation and multi-channel switching, allowing riders to communicate clearly using their everyday Bluetooth helmet speakers or earbuds without buying expensive dedicated communicators.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-5" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    How does the app support seasonal trips like monsoon or winter rides?
+                    Can I create private motorcycle group rides?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    CRUIZR is built for all seasons. Riders can list monsoon bike rides in India, find off-road runs in the rain, or organize winter tour routes. The community-sourced route planner alerts you to road hazards, water-logged tracks, and safe shelters, making seasonal exploration seamless.
+                    Yes. You can organize private, invite-only group rides with unique 6-digit access codes or OTP meetup verification so only trusted friends can view convoy locations and join the voice channel.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-6" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    How does CRUIZR work as a motorcycle trip planner app?
+                    How can I find motorcycle riding partners?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    CRUIZR is built as a complete motorcycle trip planner app. You can map out detailed tour routes, set meeting waypoints and fuel stops, sync routes instantly with all group members, and track everyone's live GPS position on long-distance highway or offroad rides.
+                    CRUIZR connects you with riders in your city filtered by bike model (e.g. Royal Enfield, KTM, Triumph), pace, riding style, and terrain preference (highway touring, off-road trails, weekend breakfast runs, or city cruising).
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-7" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    Is CRUIZR also spelled as Cruizer, Cruzr, or Cruiz?
+                    Is CRUIZR free?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    Yes! Whether you spell it CRUIZR, Cruizer, Cruzr, Cruiz, or Cruzrs, CRUIZR is the official name of India's premier motorcycle companion app and trip planner for biker clubs, solo tourers, and e-bike riders.
+                    Yes. CRUIZR is currently 100% free to download and use for individual riders and motorcycle riding clubs across India during our community launch phase.
                   </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="item-8" className="border-b-0">
+                <AccordionItem value="item-8" className="border-b border-border/50">
                   <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
-                    Which major cities in India are supported by CRUIZR?
+                    Does CRUIZR support offline maps?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    CRUIZR supports riding communities nationwide, with active hubs in Bangalore, Mumbai, Pune, Hyderabad, Chennai, Delhi NCR, and Kolkata. Whether you want to plan weekend trips, discover urban biker hangouts, or run group safety audits, CRUIZR connects local riders near you.
+                    Yes. CRUIZR enables riders to download regional vector maps over Wi-Fi so routes and waypoints remain accessible even when cellular connectivity drops in remote valleys or ghats.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-9" className="border-b border-border/50">
+                  <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
+                    How do I join a motorcycle riding club?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                    You can browse verified motorcycle clubs in CRUIZR, submit a membership request, participate in upcoming club rides, and interact on club forums.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-10" className="border-b border-border/50">
+                  <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
+                    Is CRUIZR available on Android?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                    Yes. CRUIZR is available on Android via Google Play, and an iOS version is currently in development.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-11" className="border-b-0">
+                  <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)] md:text-lg">
+                    How does CRUIZR protect rider location information?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                    Location tracking is active strictly during scheduled or ongoing rides and is shared only with confirmed members of your ride convoy or club. Riders have full privacy control to pause or end location sharing at any time.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
