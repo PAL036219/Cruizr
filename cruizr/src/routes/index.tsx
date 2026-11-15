@@ -147,7 +147,7 @@ export const Route = createFileRoute("/")({
                   name: "Is CRUIZR free?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Yes. CRUIZR is currently 100% free to download and use for individual riders and motorcycle riding clubs across India during our launch phase.",
+                    text: "Yes. CRUIZR offers a Free Starter Pack that is ₹0 / Free Forever with GPS HUD, 7-rider convoys, 15 weekly cloud intercom minutes, garage alerts, and high-G crash SOS. We also offer a ₹49 24-Hour Weekend Day Pass, CRUIZR PRO (₹159/mo), and EXPEDITION (₹499/mo) with full Convoy Sponsorship.",
                   },
                 },
                 {
@@ -847,7 +847,7 @@ function Home() {
                     Is CRUIZR free?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    Yes. CRUIZR is currently 100% free to download and use for individual riders and motorcycle riding clubs across India during our community launch phase.
+                    Yes. CRUIZR offers a Free Tier (Starter Pack) that is ₹0 / Free Forever, including turn-by-turn GPS HUD, 7-rider convoys, 15 free weekly cloud intercom minutes, virtual bike garage, and crash alerts. For extended rides, you can pick up a ₹49 24-Hour Weekend Day Pass, upgrade to CRUIZR PRO (₹159/mo), or choose EXPEDITION (₹499/mo) which allows Road Captains to sponsor unlimited intercom talk time for their entire convoy.
                   </AccordionContent>
                 </AccordionItem>
 
