@@ -258,60 +258,40 @@ function Home() {
         <div className="relative mx-auto flex min-h-[780px] max-w-7xl items-center px-5 pb-20 pt-28 md:min-h-[820px] md:px-8 md:pt-24">
           <div className="max-w-3xl">
             <div
-              className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--orange)]/30 bg-[var(--orange)]/15 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--orange)] backdrop-blur-md shadow-[0_0_20px_rgba(224,109,59,0.2)]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--orange)]/30 bg-[var(--orange)]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--orange)] backdrop-blur-md shadow-[0_0_20px_rgba(224,109,59,0.2)]"
               style={{ animation: "fade-in 0.8s ease-out both" }}
             >
               <span className="flex h-2 w-2 rounded-full bg-[var(--orange)] animate-pulse" />
               <span>India's Motorcycle Group Riding App</span>
-              <span className="text-white/40">•</span>
-              <span className="text-white font-semibold">Never Cruise Alone</span>
             </div>
             <h1
-              className="mt-7 font-heading text-4xl font-black leading-[1.0] tracking-[-.04em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+              className="mt-5 font-heading text-3xl font-black leading-[1.08] tracking-[-.03em] text-white sm:text-5xl md:text-6xl lg:text-[5rem]"
               style={{ animation: "fade-up 0.9s ease-out 0.1s both" }}
             >
               India's Motorcycle Group Riding & Tracking App
             </h1>
             <p
-              className="mt-5 text-xl font-bold tracking-tight text-[var(--orange)] sm:text-2xl"
+              className="mt-3 text-lg font-bold tracking-tight text-[var(--orange)] sm:text-xl"
               style={{ animation: "fade-up 0.9s ease-out 0.2s both" }}
             >
               “Find Your Ride. Find Your People.”
             </p>
             <p
-              className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg"
+              className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base md:text-lg"
               style={{ animation: "fade-up 0.9s ease-out 0.25s both" }}
             >
-              Find your riding crew, organize motorcycle group rides, track your convoy live and stay connected with built-in rider communication. CRUIZR brings motorcycle communities, group ride coordination, GPS tracking and rider communication together in one platform.
+              Live convoy GPS tracking, offline mesh intercom, and emergency crash SOS — built specifically for Indian riders and motorcycle clubs.
             </p>
 
-            {/* EARLY ADOPTER PERK CALLOUT */}
             <div
-              className="mt-6 flex max-w-md items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-md"
+              className="mt-6"
               style={{ animation: "fade-up 0.9s ease-out 0.35s both" }}
-            >
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--orange)] text-white shadow-md font-black text-sm">
-                PRO
-              </div>
-              <div className="text-left text-xs leading-snug">
-                <p className="font-bold text-white text-sm">
-                  🎁 First 200 Riders Get Lifetime PRO Free
-                </p>
-                <p className="text-white/70 mt-0.5">
-                  Unlock unlimited audio intercom, offline mesh channels & group convoy features.
-                </p>
-              </div>
-            </div>
-
-            <div
-              className="mt-8"
-              style={{ animation: "fade-up 0.9s ease-out 0.45s both" }}
             >
               <WaitlistForm />
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium text-white/65">
-              {["Free Pro for First 200 Riders", "Live group tracking", "Unlimited voice intercom", "Crash SOS alerts"].map((item) => (
-                <span key={item} className="flex items-center gap-2">
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-white/65">
+              {["100% Free Starter Pack", "Live Convoy Radar", "Hands-Free Voice Intercom", "Automatic Crash SOS"].map((item) => (
+                <span key={item} className="flex items-center gap-1.5">
                   <Check size={14} className="text-[var(--orange)]" />
                   {item}
                 </span>

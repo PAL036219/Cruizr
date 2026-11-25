@@ -1,10 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Check,
-  Sparkles,
-  ShieldCheck,
-  Radio,
+  X,
+  Crown,
+  ShieldAlert,
   MapPin,
+  Radio,
+  Zap,
+  Sparkles,
+  Users,
+  Compass,
+  Flame,
+  Volume2,
+  Clock,
+  ChevronRight,
+  Gift,
+  Share2,
+  ArrowRight,
 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { Reveal } from "../components/Reveal";
@@ -14,26 +27,26 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       {
-        title: "CRUIZR Pricing & Plans — Free Motorcycle App & Pro Upgrades",
+        title: "CRUIZR Pricing & Plans — Free, Day Pass, PRO & Expedition",
       },
       {
         name: "description",
         content:
-          "CRUIZR is 100% free during community launch! Enjoy live convoy GPS tracking, free voice intercom, and emergency rider safety alerts across India. Compare plans.",
+          "Explore CRUIZR plans: Free Forever (₹0), 24-Hour Weekend Day Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION Road Captain Tier (₹499/mo). Share with 7 riders to get 1 Month CRUIZR PRO Free!",
       },
       {
         name: "keywords",
         content:
-          "motorcycle app pricing, free motorcycle intercom app, CRUIZR free, mesh intercom pro, motorcycle trip planner price, CRUIZR subscription, biker app plans India",
+          "motorcycle app pricing, CRUIZR PRO, cruizrmesh pricing, free motorcycle intercom app, motorcycle day pass, road captain app, motorcycle convoy sponsorship, motorcycle trip planner price, biker app plans India, free cruizr pro referral offer",
       },
       {
         property: "og:title",
-        content: "CRUIZR Pricing & Plans — 100% Free Motorcycle App",
+        content: "CRUIZR Pricing & Plans — Free, Day Pass, PRO & Expedition",
       },
       {
         property: "og:description",
         content:
-          "CRUIZR is currently 100% free for Indian riders and clubs. Live convoy tracking, free voice intercom, and rider safety features.",
+          "Pick the perfect plan for your ride. Free Starter Pack, 24-Hour Weekend Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION (₹499/mo). Plus, refer 7 friends for 1 Month Free PRO!",
       },
       { property: "og:url", content: "https://www.cruizr.in/pricing" },
       {
@@ -52,12 +65,12 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:site", content: "@cruizrapp" },
       {
         name: "twitter:title",
-        content: "CRUIZR Pricing & Plans — 100% Free Motorcycle App",
+        content: "CRUIZR Pricing & Plans — Free, Day Pass, PRO & Expedition",
       },
       {
         name: "twitter:description",
         content:
-          "CRUIZR is 100% free during community launch with live group tracking and hands-free voice intercom.",
+          "Choose your tier: Free Forever (₹0), 24H Pass (₹49), PRO (₹159/mo), or EXPEDITION (₹499/mo). Refer 7 riders to unlock 1 Month of Free PRO!",
       },
       {
         name: "twitter:image",
@@ -76,9 +89,9 @@ export const Route = createFileRoute("/pricing")({
               "@type": "WebPage",
               "@id": "https://www.cruizr.in/pricing#webpage",
               url: "https://www.cruizr.in/pricing",
-              name: "CRUIZR Pricing & Plans — 100% Free Motorcycle App",
+              name: "CRUIZR Pricing & Plans — Free, Day Pass, PRO & Expedition",
               description:
-                "CRUIZR is 100% free during our community launch. All rider tools, convoy GPS, and intercom are free.",
+                "Official pricing for CRUIZR motorcycle companion app: Free Starter, 24-Hour Day Pass, CRUIZR PRO, and EXPEDITION Road Captain tier with special 7-rider referral unlock.",
               isPartOf: { "@id": "https://www.cruizr.in/#website" },
               breadcrumb: {
                 "@type": "BreadcrumbList",
@@ -105,11 +118,6 @@ export const Route = createFileRoute("/pricing")({
   }),
   component: PricingPage,
 });
-
-/*
-// =========================================================================
-// FUTURE PRICING ARCHITECTURE (SAVED & PRESERVED FOR FULL RELEASE)
-// =========================================================================
 
 interface Plan {
   id: string;
@@ -386,9 +394,10 @@ const COMPARISON_ROWS = [
     hint: "Displayed on the live radar, leaderboard, and rider profile",
   },
 ];
-*/
 
 function PricingPage() {
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly");
+
   return (
     <div className="relative overflow-hidden bg-background pt-24 md:pt-32">
       {/* Background gradients */}
@@ -399,152 +408,365 @@ function PricingPage() {
       <main className="relative mx-auto max-w-7xl px-4 md:px-8 pb-32">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4">
-              <Sparkles size={14} className="text-emerald-400" />
-              <span>Community First</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--orange)]/30 bg-[var(--orange)]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[var(--orange)] mb-4">
+              <Sparkles size={14} className="text-[var(--orange)]" />
+              <span>Transparent Biker-First Pricing</span>
             </span>
             <SectionHeading
-              eyebrow="Pricing"
+              eyebrow="Pricing & Plans"
               title={
                 <>
-                  CRUIZR is <span className="text-gradient">100% Free</span>
+                  Built for Solo Riders, <br className="hidden sm:inline" />
+                  <span className="text-gradient">Engineered for Motorcycle Clubs</span>
                 </>
               }
-              subtitle="Every tool, convoy radar, and intercom channel is free for riders and motorcycle clubs across India."
+              subtitle="Start 100% free forever. Upgrade on-demand for weekend sprints, daily commuting, or full convoy sponsorship."
             />
           </div>
         </Reveal>
 
-        {/* 100% FREE SHOWCASE HERO BANNER */}
-        <Reveal delay={150} className="mt-12 max-w-4xl mx-auto">
-          <div className="relative rounded-3xl border border-[var(--orange)]/30 bg-gradient-to-b from-[var(--orange)]/15 via-card/80 to-background p-8 md:p-14 shadow-2xl backdrop-blur-xl overflow-hidden text-center">
-            <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-52 w-96 rounded-full bg-[var(--orange)]/20 blur-3xl pointer-events-none" />
+        {/* =========================================================================
+            VIRAL REFERRAL OFFER BANNER: SHARE WITH 7 PEOPLE -> GET 1 MONTH FREE PRO
+            ========================================================================= */}
+        <Reveal delay={100} className="mt-8 max-w-5xl mx-auto">
+          <div className="relative overflow-hidden rounded-3xl border-2 border-[var(--orange)]/50 bg-gradient-to-r from-[var(--orange)]/20 via-card/90 to-amber-500/15 p-6 md:p-8 shadow-2xl backdrop-blur-xl">
+            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[var(--orange)]/25 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-amber-500/25 blur-3xl pointer-events-none" />
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-emerald-400 mb-6">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>Free Forever for Riders</span>
-            </div>
-
-            <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight">
-              Ride Free. <span className="text-gradient">Never Cruise Alone.</span>
-            </h2>
-
-            <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              We believe great rides begin with community, not subscriptions. CRUIZR is currently <strong>100% free</strong> for individual riders, touring enthusiasts, and motorcycle clubs across India.
-            </p>
-
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md">
-                <Radio className="h-6 w-6 text-[var(--orange)] mb-3" />
-                <h3 className="font-heading font-bold text-base text-foreground">
-                  Free Voice Intercom
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-                  Talk hands-free with your entire convoy over mobile networks or offline mesh. Zero expensive hardware needed.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md">
-                <MapPin className="h-6 w-6 text-blue-400 mb-3" />
-                <h3 className="font-heading font-bold text-base text-foreground">
-                  Live GPS Convoy Radar
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-                  Real-time multi-rider tracking with speed, distance, and heading so no one gets left behind at highway forks.
-                </p>
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-start gap-4 text-left">
+                <div className="h-14 w-14 shrink-0 rounded-2xl bg-gradient-to-br from-[var(--orange)] to-amber-500 p-0.5 shadow-lg flex items-center justify-center">
+                  <div className="h-full w-full rounded-[14px] bg-[#0A0A0A] flex items-center justify-center">
+                    <Gift className="h-7 w-7 text-[var(--orange)] animate-pulse" />
+                  </div>
+                </div>
+                <div>
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--orange)]/20 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--orange)] mb-1.5">
+                    <Share2 size={12} /> Special Rider Invite Offer
+                  </div>
+                  <h3 className="font-heading text-xl md:text-2xl font-black text-foreground">
+                    Share with 7 Riders — Get <span className="text-gradient">CRUIZR PRO Free</span> for 1 Month!
+                  </h3>
+                  <p className="text-xs md:text-sm text-muted-foreground mt-1 max-w-xl">
+                    Invite 7 biking buddies to join CRUIZR. As soon as they install and sign in with your link or code, your account is instantly upgraded to <strong>CRUIZR PRO (worth ₹159)</strong> 100% free. Unlimited CruizrMesh, AI wind noise gate, and 999-rider convoys unlocked!
+                  </p>
+                </div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md">
-                <ShieldCheck className="h-6 w-6 text-emerald-400 mb-3" />
-                <h3 className="font-heading font-bold text-base text-foreground">
-                  Rider Safety & SOS
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-                  Native high-G collision detection with instant WhatsApp and SMS dispatch of your live GPS pin to family and friends.
-                </p>
+              <div className="shrink-0 w-full md:w-auto flex flex-col sm:flex-row md:flex-col items-center gap-3">
+                <a
+                  href="#download-section"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--orange)] to-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:shadow-orange-500/25 hover:scale-[1.02] transition-all"
+                >
+                  <span>Claim Offer in App</span>
+                  <ArrowRight size={16} />
+                </a>
+                <span className="text-[11px] text-muted-foreground tracking-wide">
+                  ⚡ Instant activation in Garage profile
+                </span>
               </div>
-            </div>
-
-            {/* Included Features Bullet Grid */}
-            <div className="mt-10 pt-8 border-t border-border/50 grid sm:grid-cols-2 gap-3 text-left text-xs md:text-sm text-foreground/90 max-w-2xl mx-auto">
-              <div className="flex items-center gap-2.5">
-                <Check size={16} className="text-emerald-400 shrink-0" />
-                <span>Turn-by-Turn GPS Navigation & Cockpit HUD</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Check size={16} className="text-emerald-400 shrink-0" />
-                <span>Create & Join Multi-Rider Convoys</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Check size={16} className="text-emerald-400 shrink-0" />
-                <span>Virtual Bike Garage & Expiry Alerts</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Check size={16} className="text-emerald-400 shrink-0" />
-                <span>Daily & Weekly Leaderboard Radar</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Check size={16} className="text-emerald-400 shrink-0" />
-                <span>Private 6-Digit PIN & In-Person OTP Verification</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Check size={16} className="text-emerald-400 shrink-0" />
-                <span>Community Q&A and Ride Discovery Cards</span>
-              </div>
-            </div>
-
-            <div className="mt-12 pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <span className="text-sm font-semibold text-foreground">
-                Get started on the road today:
-              </span>
-              <StoreBadges />
             </div>
           </div>
         </Reveal>
 
-        {/* WHY IT BEATS EXPENSIVE HARDWARE */}
-        <Reveal delay={250} className="mt-20 max-w-4xl mx-auto">
+        {/* BILLING TOGGLE (MONTHLY / YEARLY) */}
+        <Reveal delay={150} className="mt-12 flex justify-center">
+          <div className="inline-flex items-center rounded-2xl border border-white/10 bg-card/60 p-1.5 backdrop-blur-xl shadow-lg">
+            <button
+              onClick={() => setBillingCycle("monthly")}
+              className={`rounded-xl px-6 py-2.5 text-xs md:text-sm font-bold transition-all ${
+                billingCycle === "monthly"
+                  ? "bg-[var(--orange)] text-white shadow-md"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Monthly Billing
+            </button>
+            <button
+              onClick={() => setBillingCycle("yearly")}
+              className={`relative rounded-xl px-6 py-2.5 text-xs md:text-sm font-bold transition-all flex items-center gap-2 ${
+                billingCycle === "yearly"
+                  ? "bg-[var(--orange)] text-white shadow-md"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <span>Annual Billing</span>
+              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-black text-emerald-400 border border-emerald-500/30">
+                SAVE UP TO 25%
+              </span>
+            </button>
+          </div>
+        </Reveal>
+
+        {/* 4-TIER CARDS GRID */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {PLANS.map((plan, idx) => {
+            const isPro = plan.id === "pro";
+            const isExpedition = plan.id === "expedition";
+            const isDayPass = plan.id === "day-pass";
+
+            return (
+              <Reveal
+                key={plan.id}
+                delay={200 + idx * 75}
+                className={`flex flex-col rounded-3xl border p-6 md:p-7 backdrop-blur-xl transition-all duration-300 relative ${
+                  isPro
+                    ? "border-[var(--orange)]/60 bg-gradient-to-b from-[var(--orange)]/15 via-card/90 to-card shadow-2xl lg:-translate-y-3 z-10"
+                    : isExpedition
+                      ? "border-purple-500/50 bg-gradient-to-b from-purple-500/15 via-card/90 to-card shadow-xl"
+                      : isDayPass
+                        ? "border-amber-500/40 bg-card/60 hover:border-amber-500/60"
+                        : "border-white/10 bg-card/40 hover:border-white/20"
+                }`}
+              >
+                {/* Badge Header */}
+                {plan.badge && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-black tracking-wider uppercase shadow-lg ${
+                        isPro
+                          ? "bg-[var(--orange)] text-white"
+                          : "bg-purple-600 text-white"
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                  </div>
+                )}
+
+                {/* Plan Header */}
+                <div className="pt-2">
+                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    {plan.tagline}
+                  </div>
+                  <h3 className="font-heading text-2xl font-black text-foreground mt-1">
+                    {plan.name}
+                  </h3>
+                </div>
+
+                {/* Price Display */}
+                <div className="mt-5 pb-5 border-b border-border/40">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-heading text-4xl sm:text-5xl font-black tracking-tight text-foreground">
+                      {billingCycle === "yearly" && plan.priceDisplay.yearly
+                        ? plan.priceDisplay.yearly
+                        : plan.priceDisplay.monthly}
+                    </span>
+                    <span className="text-xs text-muted-foreground font-medium">
+                      {billingCycle === "yearly" && plan.priceDisplay.yearly
+                        ? "/year"
+                        : plan.priceDisplay.subtext}
+                    </span>
+                  </div>
+
+                  {billingCycle === "yearly" && plan.priceDisplay.savingsBadge && (
+                    <div className="mt-2">
+                      <span className="inline-block text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                        {plan.priceDisplay.savingsBadge}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Target Rider Audience */}
+                  <p className="mt-3 text-xs text-muted-foreground leading-relaxed min-h-[36px]">
+                    {plan.targetAudience}
+                  </p>
+                </div>
+
+                {/* Key Feature Highlights */}
+                <div className="mt-5 space-y-3.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
+                    Key Highlights
+                  </div>
+                  {plan.highlightFeatures.map((hf, hIdx) => {
+                    const IconComponent = hf.icon;
+                    return (
+                      <div key={hIdx} className="flex items-start gap-2.5">
+                        <div
+                          className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
+                            isPro
+                              ? "bg-[var(--orange)]/15 text-[var(--orange)]"
+                              : isExpedition
+                                ? "bg-purple-500/15 text-purple-400"
+                                : isDayPass
+                                  ? "bg-amber-500/15 text-amber-400"
+                                  : "bg-white/5 text-muted-foreground"
+                          }`}
+                        >
+                          <IconComponent size={14} />
+                        </div>
+                        <div>
+                          <div className="text-xs font-bold text-foreground">
+                            {hf.title}
+                          </div>
+                          <div className="text-[11px] text-muted-foreground leading-tight">
+                            {hf.desc}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* All Features Checklist */}
+                <div className="mt-6 pt-5 border-t border-border/40 flex-grow space-y-2.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-2">
+                    Included Features
+                  </div>
+                  {plan.features.map((feat, fIdx) => (
+                    <div key={fIdx} className="flex items-start gap-2 text-xs text-foreground/90">
+                      <Check
+                        size={14}
+                        className={`shrink-0 mt-0.5 ${
+                          isPro
+                            ? "text-[var(--orange)]"
+                            : isExpedition
+                              ? "text-purple-400"
+                              : isDayPass
+                                ? "text-amber-400"
+                                : "text-emerald-400"
+                        }`}
+                      />
+                      <span className="leading-tight">{feat}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA Button */}
+                <div className="mt-8 pt-4">
+                  <a
+                    href="#download-section"
+                    className={`w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-xs md:text-sm font-bold tracking-wide transition-all shadow-md ${
+                      isPro
+                        ? "bg-[var(--orange)] hover:bg-[var(--orange)]/90 text-white shadow-orange-500/20 hover:scale-[1.02]"
+                        : isExpedition
+                          ? "bg-purple-600 hover:bg-purple-500 text-white shadow-purple-600/20 hover:scale-[1.02]"
+                          : isDayPass
+                            ? "bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40"
+                            : "bg-white/10 hover:bg-white/15 text-foreground border border-white/10"
+                    }`}
+                  >
+                    <span>{plan.ctaText}</span>
+                    <ChevronRight size={14} />
+                  </a>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        {/* DETAILED FEATURE COMPARISON MATRIX TABLE */}
+        <Reveal delay={200} className="mt-24 max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-[var(--orange)]">
+              Direct Comparison
+            </span>
+            <h3 className="font-heading text-2xl sm:text-3xl font-black text-foreground mt-1">
+              Compare All Capabilities
+            </h3>
+            <p className="text-xs md:text-sm text-muted-foreground mt-2">
+              Every tier is engineered for the unpredictable realities of Indian motorcycle riding.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-card/60 backdrop-blur-xl shadow-2xl overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs md:text-sm">
+                <thead>
+                  <tr className="border-b border-border/40 bg-white/5">
+                    <th className="p-4 px-5 font-bold text-foreground w-[36%]">
+                      Capability
+                    </th>
+                    <th className="p-4 text-center font-bold text-muted-foreground w-[16%]">
+                      Free Starter
+                    </th>
+                    <th className="p-4 text-center font-bold text-amber-400 w-[16%]">
+                      24H Pass
+                    </th>
+                    <th className="p-4 text-center font-bold text-[var(--orange)] w-[16%] bg-[var(--orange)]/10">
+                      CRUIZR PRO
+                    </th>
+                    <th className="p-4 text-center font-bold text-purple-400 w-[16%] bg-purple-500/10">
+                      EXPEDITION
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/20">
+                  {COMPARISON_ROWS.map((row, rIdx) => (
+                    <tr
+                      key={rIdx}
+                      className="hover:bg-white/[0.02] transition-colors"
+                    >
+                      <td className="p-4 px-5">
+                        <div className="font-semibold text-foreground">
+                          {row.feature}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">
+                          {row.hint}
+                        </div>
+                      </td>
+                      <td className="p-4 text-center border-l border-border/30 text-muted-foreground">
+                        {row.free}
+                      </td>
+                      <td className="p-4 text-center border-l border-border/30 bg-amber-500/[0.02] font-medium text-foreground">
+                        {row.dayPass}
+                      </td>
+                      <td className="p-4 text-center border-l border-border/30 bg-[var(--orange)]/[0.03] font-semibold text-foreground">
+                        {row.pro}
+                      </td>
+                      <td className="p-4 text-center border-l border-border/30 bg-purple-500/[0.03] font-bold text-foreground">
+                        {row.expedition}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* WHY NOT EXPENSIVE HARDWARE */}
+        <Reveal delay={250} className="mt-20 max-w-5xl mx-auto">
           <div className="rounded-3xl border border-white/10 bg-card/40 p-8 md:p-12 shadow-2xl backdrop-blur-xl">
             <h3 className="text-2xl md:text-3xl font-bold text-center text-foreground mb-8">
               Why Spend <span className="text-rose-400 line-through">₹25,000+</span> on Traditional Hardware Communicators?
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="rounded-2xl border border-border/50 bg-background/50 p-6">
-                <div className="flex items-center gap-2 text-rose-400 font-bold text-base md:text-lg mb-4">
-                  Traditional Hardware Units
+                <div className="flex items-center gap-2 text-rose-400 font-bold text-lg mb-4">
+                  <X size={22} /> Traditional Hardware Mesh Units
                 </div>
                 <ul className="space-y-3 text-xs md:text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold">✕</span>
-                    <span>₹18,000 to ₹35,000 cost prevents 70% of club members from joining</span>
+                    <X size={16} className="text-rose-500 shrink-0 mt-0.5" />
+                    <span>₹18,000 to ₹35,000 cost leaves out 70% of club riders</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold">✕</span>
-                    <span>Range drops after 1 to 2 kilometers or behind mountain curves</span>
+                    <X size={16} className="text-rose-500 shrink-0 mt-0.5" />
+                    <span>RF signal disconnects around mountain bends over 1.2 km</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold">✕</span>
-                    <span>Frustrating proprietary pairing across rival brands</span>
+                    <X size={16} className="text-rose-500 shrink-0 mt-0.5" />
+                    <span>Frustrating proprietary pairing across rival intercom brands</span>
                   </li>
                 </ul>
               </div>
-
               <div className="rounded-2xl border border-[var(--orange)]/40 bg-[var(--orange)]/10 p-6">
-                <div className="flex items-center gap-2 text-[var(--orange)] font-bold text-base md:text-lg mb-4">
-                  The CRUIZR Advantage (Free)
+                <div className="flex items-center gap-2 text-[var(--orange)] font-bold text-lg mb-4">
+                  <Check size={22} /> The CRUIZR Smartphone Advantage
                 </div>
                 <ul className="space-y-3 text-xs md:text-sm text-foreground/90 font-medium">
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                    <span><strong>100% Free</strong> — works with the earphones and phone you already own</span>
+                    <span>Starts 100% Free; works with earphones you already own</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                    <span>Unlimited range across national highways and urban corridors</span>
+                    <span>Dual failover: 0G CruizrMesh + unlimited range 4G/5G Agora cloud voice</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                    <span>Full live GPS convoy map, SOS alerts, and garage management</span>
+                    <span>Integrated live GPS radar & emergency SOS right on the handlebars</span>
                   </li>
                 </ul>
               </div>
@@ -552,13 +774,18 @@ function PricingPage() {
           </div>
         </Reveal>
 
-        {/* BOTTOM CTA */}
+        {/* DOWNLOAD / APP CTA */}
         <Reveal delay={300} className="mt-20 text-center">
-          <p className="text-lg font-medium text-foreground mb-6">
-            Ready to stop riding alone?
-          </p>
-          <div className="flex justify-center">
-            <StoreBadges />
+          <div id="download-section" className="scroll-mt-32">
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground">
+              Ready to Ride with Your Pack?
+            </h3>
+            <p className="text-sm md:text-base text-muted-foreground mt-2 mb-8 max-w-lg mx-auto">
+              Download CRUIZR on Android, set up your garage, and start your first 7-rider convoy today. Share with 7 friends to enjoy 1 Month of Free CRUIZR PRO!
+            </p>
+            <div className="flex justify-center">
+              <StoreBadges />
+            </div>
           </div>
         </Reveal>
       </main>

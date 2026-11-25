@@ -16,7 +16,7 @@ export function WaitlistForm() {
         <ArrowRight size={18} />
       </motion.a>
       <p className="mt-3 text-xs text-white/70 text-center font-medium">
-        ⚡ Free PRO Membership automatically unlocked for the first 200 riders.
+        Available now on Android • Free to download & ride
       </p>
     </div>
   );
