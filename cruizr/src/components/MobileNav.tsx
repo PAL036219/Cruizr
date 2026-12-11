@@ -1,11 +1,11 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, Compass, DollarSign } from "lucide-react";
+import { Home, Compass } from "lucide-react";
 import { motion } from "framer-motion";
 
 const NAV = [
   { to: "/", label: "Home", icon: Home },
   { to: "/features", label: "Features", icon: Compass },
-  { to: "/pricing", label: "Pricing", icon: DollarSign },
+  // { to: "/pricing", label: "Pricing", icon: DollarSign },
 ] as const;
 
 export function MobileNav() {

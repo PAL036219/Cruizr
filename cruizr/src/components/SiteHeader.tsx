@@ -8,7 +8,7 @@ import { CruizrWordmark } from "./CruizrWordmark";
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/features", label: "Features" },
-  { to: "/pricing", label: "Pricing" },
+  // { to: "/pricing", label: "Pricing" },
   { to: "/blog", label: "Blog" },
   { to: "/roadmap", label: "Roadmap" },
   { to: "/about", label: "About" },

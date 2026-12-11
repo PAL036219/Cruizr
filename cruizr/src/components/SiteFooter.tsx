@@ -31,7 +31,7 @@ export function SiteFooter() {
             <h4 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-white">Product</h4>
             <ul className="space-y-3 text-sm text-white/60">
               <li><Link to="/features" className="hover:text-[var(--orange)]">Features</Link></li>
-              <li><Link to="/pricing" className="hover:text-[var(--orange)]">Pricing</Link></li>
+              {/* <li><Link to="/pricing" className="hover:text-[var(--orange)]">Pricing</Link></li> */}
               <li><Link to="/blog" className="hover:text-[var(--orange)]">Blog & Guides</Link></li>
               <li><Link to="/roadmap" className="hover:text-[var(--orange)]">Roadmap</Link></li>
               <li><Link to="/faq" className="hover:text-[var(--orange)]">FAQ</Link></li>
