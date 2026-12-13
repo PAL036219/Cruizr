@@ -11,10 +11,10 @@ import {
   Crown,
   Volume2,
   Compass,
-  Sparkles,
   ArrowRight,
   ShieldAlert,
-  Zap,
+  Check,
+  Minus,
 } from "lucide-react";
 import { StoreBadges } from "../components/StoreBadges";
 import { SectionHeading } from "../components/SectionHeading";
@@ -114,201 +114,287 @@ export const Route = createFileRoute("/features")({
   component: FeaturesPage,
 });
 
+const KEY_SPECS = [
+  { value: "0G P2P", label: "Bluetooth + Wi-Fi Direct mesh" },
+  { value: "999", label: "Max riders per peloton" },
+  { value: "120 km/h", label: "Highway wind-gate DSP" },
+  { value: "10 sec", label: "Crash SOS cancel window" },
+];
+
 const FEATURE_CATEGORIES = [
   {
+    id: "communication",
+    index: "01",
     category: "Communication & Audio",
-    tagline: "Crystal-clear hands-free voice across mountains and highways",
+    tagline:
+      "Hands-free group voice built for highway wind noise and zero-signal mountain passes.",
     items: [
       {
         icon: WifiOff,
         title: "0G CruizrMesh™ P2P Walkie-Talkie",
-        badge: "0G OFFLINE",
-        color: "text-blue-400",
-        body: "True peer-to-peer radio communication over Bluetooth and Wi-Fi Direct. When cellular signal drops to zero in Himalayan passes or Western Ghats valleys, phones daisy-chain directly together with zero data usage.",
+        tag: "Offline Mesh",
+        spec: "Bluetooth + Wi-Fi Direct • Zero cellular data",
+        body: "Peer-to-peer radio over Bluetooth and Wi-Fi Direct. When mobile signal drops to zero in Himalayan passes or Western Ghats valleys, nearby phones daisy-chain directly together.",
       },
       {
         icon: Radio,
         title: "Long-Range Cloud Voice Relay",
-        badge: "4G / 5G / WI-FI",
-        color: "text-[var(--orange)]",
-        body: "Powered by low-latency Agora RTC technology. Extends group audio over 50+ km so lead riders at highway toll plazas can coordinate smoothly with the tail sweeper without range dropouts.",
+        tag: "4G / 5G / Wi-Fi",
+        spec: "Agora RTC • 50+ km convoy range",
+        body: "Low-latency Agora RTC voice rooms keep lead riders at highway toll plazas connected to the tail sweeper without the 1 km dropout limits of Bluetooth headsets.",
       },
       {
         icon: Volume2,
-        title: "AI Wind Noise Gate (120 km/h)",
-        badge: "SMART DSP",
-        color: "text-emerald-400",
-        body: "Intelligent audio gating tuned for Indian highway cruising speeds. Suppresses wind buffeting and loud engine exhaust noise so only pure vocal frequencies cut through your helmet earphones.",
+        title: "AI Wind Noise Gate",
+        tag: "Audio DSP",
+        spec: "Tuned up to 120 km/h cruising speeds",
+        body: "Real-time audio gating calibrated for Indian highway speeds. Cuts wind buffeting and exhaust drone so voice stays clear on standard wired or Bluetooth earphones.",
       },
       {
         icon: Crown,
         title: "PTT Floor Priority & Convoy Sponsorship",
-        badge: "MARSHAL RANKING",
-        color: "text-purple-400",
-        body: "Hierarchy that keeps large convoys safe: Rank 10 (Riders), Rank 80 (PRO Marshals), and Rank 90–100 (Road Captains). With EXPEDITION, the Road Captain's pass sponsors 100% free unlimited talk time for every joined rider.",
+        tag: "Marshal Control",
+        spec: "Ranks 10 / 80 / 90–100 • Leader-sponsored talk",
+        body: "Clear hierarchy for large rides: Rank 10 Riders, Rank 80 PRO Marshals, and Rank 90–100 Road Captains. With EXPEDITION, the Road Captain's pass covers unlimited talk time for every joined rider.",
       },
     ],
   },
   {
+    id: "radar",
+    index: "02",
     category: "Convoy Coordination & Radar",
-    tagline: "Never lose a rider, never miss an exit",
+    tagline:
+      "Keep every rider accounted for from morning meetup to final destination.",
     items: [
       {
         icon: MapPin,
         title: "Live Convoy Radar Map",
-        badge: "REAL-TIME GPS",
-        color: "text-[var(--cyan)]",
-        body: "See every bike's real-time position, speed, and heading on an interactive vector map. Smooth marker animations prevent stuttering and let everyone see convoy spread at a glance.",
+        tag: "Real-Time GPS",
+        spec: "Live heading, speed & spread tracking",
+        body: "Track every bike's position, speed, and heading on an interactive vector map with smooth marker interpolation so you can read convoy spacing at a glance.",
       },
       {
         icon: Users,
-        title: "7-Rider to 999-Rider Peloton Groups",
-        badge: "RALLY SCALING",
-        color: "text-[var(--orange)]",
-        body: "Free accounts create or join tight 7-bike squads. Upgrade to PRO or EXPEDITION to unlock massive 999-rider peloton convoys for club anniversaries, rallies, and state touring chapters.",
+        title: "7-Rider to 999-Rider Pelotons",
+        tag: "Group Scaling",
+        spec: "7 free • Up to 999 on PRO & EXPEDITION",
+        body: "Free accounts host tight 7-bike weekend squads. PRO and EXPEDITION scale up to 999-rider convoys for club anniversaries, rallies, and inter-state tours.",
       },
       {
         icon: Compass,
-        title: "Turn-by-Turn GPS HUD & Lean Angle",
-        badge: "RIDER DASHBOARD",
-        color: "text-amber-400",
-        body: "A clean high-contrast cockpit dashboard showing digital speedometer, compass heading, route turns, and live lean-angle sensor readings built for bright sunlight and riding gloves.",
+        title: "Turn-by-Turn HUD & Lean Angle",
+        tag: "Cockpit View",
+        spec: "High-contrast • Glove-friendly layout",
+        body: "A stripped-back cockpit showing digital speed, compass heading, route turns, and live lean-angle telemetry designed to stay readable in direct sunlight.",
       },
       {
         icon: Lock,
-        title: "Private PIN & OTP Meetup Verification",
-        badge: "VERIFIED SAFETY",
-        color: "text-emerald-400",
-        body: "Lock down convoy coordinates with secure 6-digit access codes. At ride start, physical OTP check-ins confirm rider presence at the dhaba or petrol pump before engines roll.",
+        title: "Private PIN & OTP Meetup Check-In",
+        tag: "Access Control",
+        spec: "6-digit convoy PIN • Physical start OTP",
+        body: "Protect convoy routes with 6-digit access codes. Before rollout, physical OTP check-ins verify who has actually reached the dhaba or fuel stop.",
       },
     ],
   },
   {
+    id: "safety-garage",
+    index: "03",
     category: "Safety, Garage & Community",
-    tagline: "Built to protect your machine and celebrate your journey",
+    tagline:
+      "Autonomous crash response, machine maintenance logs, and telemetry exports in one place.",
     items: [
       {
         icon: ShieldAlert,
-        title: "High-G Crash Detection & Emergency SOS",
-        badge: "AUTONOMOUS TELEMETRY",
-        color: "text-rose-400",
-        body: "Monitors onboard accelerometers and gyroscopes for high-G impacts and unnatural bike orientations. Features a 10s audio cancel countdown before automated WhatsApp/SMS dispatch sends exact GPS coordinates to emergency contacts.",
+        title: "High-G Crash Detection & SOS",
+        tag: "Autonomous Safety",
+        spec: "10s audio cancel • WhatsApp & SMS GPS pin",
+        body: "Monitors phone accelerometers and gyroscopes for high-G impacts and abnormal bike tilt. Triggers a 10-second audio countdown before dispatching your exact GPS pin via WhatsApp and SMS.",
       },
       {
         icon: Wrench,
         title: "Virtual Bike Garage",
-        badge: "MACHINE HEALTH",
-        color: "text-amber-400",
-        body: "Manage your motorcycle's vital maintenance records in one spot. Tracks odometer mileage, next engine oil changes, chain lubrication, brake pad checks, and sends alerts for PUC and insurance expiry dates.",
+        tag: "Maintenance",
+        spec: "Oil, chain, brakes, PUC & insurance alerts",
+        body: "Log odometer mileage, oil intervals, chain lube, and brake pad checks in one place, with timely reminders before PUC or insurance policies expire.",
       },
       {
         icon: Trophy,
         title: "Daily & Weekly Leaderboard Radar",
-        badge: "COMMUNITY SPOTLIGHT",
-        color: "text-yellow-400",
-        body: "Compete on distance logged across solo and club rides. Top weekly riders get featured and tagged directly on our official Instagram Reels (@cruizrapp), earning Gold Crown and Purple Elite club badges.",
+        tag: "Clubs & Rankings",
+        spec: "Solo & club distance • @cruizrapp features",
+        body: "Track distance across solo runs and club rides. Top weekly riders earn Gold Crown and Purple Elite badges and get tagged on official @cruizrapp Instagram Reels.",
       },
       {
         icon: Video,
         title: "GoPro Telemetry Render Studio",
-        badge: "METADATA OVERLAY",
-        color: "text-cyan-400",
-        body: "Extracts .gpmf sensor data directly from action camera files to generate MotoGP-style video overlays with speedometers, G-force meters, and route maps ready for Instagram Reels.",
+        tag: "Video Overlay",
+        spec: "Native .gpmf sensor extraction",
+        body: "Reads .gpmf metadata straight from action camera footage to render speedometers, G-force gauges, and route traces formatted for Reels and Shorts.",
       },
     ],
   },
 ];
 
+const COMPARISON_ROWS = [
+  {
+    feature: "Upfront Hardware Cost",
+    hardware: "₹20,000 – ₹35,000+ per helmet",
+    cruizr: "₹0 (uses your phone & earphones)",
+  },
+  {
+    feature: "Maximum Range",
+    hardware: "1.2 – 1.6 km line-of-sight",
+    cruizr: "50+ km over 4G/5G + 0G P2P mesh",
+  },
+  {
+    feature: "Group Capacity",
+    hardware: "Typically 4 – 15 riders",
+    cruizr: "Up to 999 riders in one convoy",
+  },
+  {
+    feature: "Brand Lock-In",
+    hardware: "Proprietary mesh ecosystems",
+    cruizr: "Works across any Android & headset",
+  },
+  {
+    feature: "Crash SOS & Live Radar",
+    hardware: "Not included",
+    cruizr: "Built-in GPS radar & High-G SOS",
+  },
+];
+
 function FeaturesPage() {
   return (
-    <div className="relative overflow-hidden bg-background pt-20 pb-16 md:pt-32 md:pb-24">
-      {/* Background gradients */}
-      <div className="absolute top-0 inset-x-0 h-[600px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#111C2E] via-background to-background -z-10" />
-      <div className="absolute -top-[20%] -right-[10%] h-[500px] w-[500px] rounded-full bg-[var(--orange)]/10 blur-[130px] pointer-events-none" />
-      <div className="absolute -left-[10%] top-[25%] h-[500px] w-[500px] rounded-full bg-[var(--cyan)]/10 blur-[130px] pointer-events-none" />
-
-      {/* HERO SECTION */}
-      <section className="relative mx-auto max-w-5xl px-4 sm:px-6 md:px-8 text-center">
+    <div className="bg-background pt-24 pb-0 md:pt-32">
+      {/* HERO — Left-aligned editorial header */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
         <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--orange)]/30 bg-[var(--orange)]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[var(--orange)] mb-4">
-            <Zap size={14} className="text-[var(--orange)]" />
-            <span>Complete Biker Platform</span>
-          </span>
-          <h1 className="font-heading text-4xl font-black leading-tight text-foreground sm:text-5xl md:text-7xl">
-            Engineered for Convoys. <br />
-            <span className="text-gradient">Every Tool a Rider Actually Needs.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            Built from scratch for Indian motorcyclists and riding clubs — combining 0G CruizrMesh walkie-talkie, live GPS radar, high-G crash SOS, and full convoy sponsorship into a single high-performance app.
-          </p>
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--orange)]">
+              Platform Capabilities
+            </p>
+            <h1 className="mt-4 font-heading text-4xl font-black tracking-tight text-foreground sm:text-5xl md:text-6xl leading-[1.06]">
+              Built for Indian convoys.
+              <span className="block text-muted-foreground">
+                No ₹25k helmet hardware required.
+              </span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              CRUIZR combines offline 0G P2P intercom, 4G/5G voice relay, live
+              convoy GPS radar, high-G crash SOS, and a virtual bike garage into
+              one focused riding system.
+            </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a
-              href="#features-breakdown"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--orange)] px-6 py-3 text-xs md:text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
-            >
-              <span>Explore All Features</span>
-              <ArrowRight size={14} />
-            </a>
-            <Link
-              to="/pricing"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-6 py-3 text-xs md:text-sm font-bold text-foreground hover:bg-card transition-colors"
-            >
-              <span>View Pricing Plans</span>
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#communication"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--orange)] px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              >
+                <span>Browse Specifications</span>
+                <ArrowRight size={15} />
+              </a>
+              <Link
+                to="/pricing"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/50"
+              >
+                <span>Compare Plans</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Crisp Spec Strip */}
+          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
+            {KEY_SPECS.map((stat) => (
+              <div key={stat.label} className="bg-card px-5 py-5 sm:px-6">
+                <div className="font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+                  {stat.value}
+                </div>
+                <div className="mt-1 text-xs text-muted-foreground">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
           </div>
         </Reveal>
       </section>
 
-      {/* FEATURE PILLARS SECTION */}
-      <section id="features-breakdown" className="mt-20 scroll-mt-28 mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
-        <div className="space-y-20 md:space-y-28">
-          {FEATURE_CATEGORIES.map((cat, catIdx) => (
-            <div key={cat.category}>
+      {/* STICKY SECTION INDEX */}
+      <nav
+        aria-label="Feature categories"
+        className="sticky top-16 z-20 mt-14 border-y border-border/80 bg-background/90 backdrop-blur-md"
+      >
+        <div className="mx-auto flex max-w-6xl items-center gap-6 overflow-x-auto px-4 py-3.5 text-xs font-semibold sm:px-6 md:px-8">
+          {FEATURE_CATEGORIES.map((cat) => (
+            <a
+              key={cat.id}
+              href={`#${cat.id}`}
+              className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="mr-1.5 font-mono text-[var(--orange)]">
+                {cat.index}
+              </span>
+              {cat.category}
+            </a>
+          ))}
+          <a
+            href="#comparison"
+            className="ml-auto whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Hardware vs. CRUIZR
+          </a>
+        </div>
+      </nav>
+
+      {/* FEATURE PILLARS */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:px-8 md:py-24">
+        <div className="space-y-24 md:space-y-32">
+          {FEATURE_CATEGORIES.map((cat) => (
+            <div key={cat.id} id={cat.id} className="scroll-mt-32">
               <Reveal>
-                <div className="border-b border-border/60 pb-4 mb-10">
-                  <span className="text-xs font-extrabold uppercase tracking-widest text-[var(--orange)]">
-                    Pillar {catIdx + 1}
-                  </span>
-                  <h2 className="font-heading text-2xl md:text-4xl font-black text-foreground mt-1">
-                    {cat.category}
-                  </h2>
-                  <p className="text-sm text-muted-foreground mt-1">
+                <div className="grid gap-4 pb-8 md:grid-cols-12 md:items-end">
+                  <div className="md:col-span-7">
+                    <span className="font-mono text-xs font-bold tracking-widest text-[var(--orange)]">
+                      {cat.index} / PILLAR
+                    </span>
+                    <h2 className="mt-2 font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl md:text-4xl">
+                      {cat.category}
+                    </h2>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground md:col-span-5 md:text-right">
                     {cat.tagline}
                   </p>
                 </div>
               </Reveal>
 
-              <div className="grid gap-6 md:grid-cols-2">
+              {/* Architectural hairline 2x2 grid */}
+              <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
                 {cat.items.map((feat, fIdx) => (
-                  <Reveal key={feat.title} delay={fIdx * 100}>
-                    <div className="group relative flex h-full flex-col justify-between rounded-3xl border border-border/80 bg-card/70 p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[var(--orange)]/40 hover:shadow-xl">
+                  <Reveal key={feat.title} delay={fIdx * 60}>
+                    <article className="group flex h-full flex-col justify-between bg-card p-6 transition-colors hover:bg-muted/25 sm:p-8">
                       <div>
-                        <div className="flex items-center justify-between gap-3 mb-5">
-                          <div
-                            className={`grid h-12 w-12 place-items-center rounded-2xl bg-muted/60 transition-transform duration-300 group-hover:scale-110 ${feat.color}`}
-                          >
-                            <feat.icon size={24} />
+                        <div className="flex items-center justify-between gap-4">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background text-foreground transition-colors group-hover:border-[var(--orange)]/50 group-hover:text-[var(--orange)]">
+                            <feat.icon size={19} strokeWidth={2} />
                           </div>
-                          <span className="rounded-full bg-muted/50 border border-border/40 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
-                            {feat.badge}
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            {feat.tag}
                           </span>
                         </div>
-                        <h3 className="font-heading text-xl font-bold text-foreground">
+
+                        <h3 className="mt-6 font-heading text-lg font-bold tracking-tight text-foreground sm:text-xl">
                           {feat.title}
                         </h3>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                           {feat.body}
                         </p>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground">
-                        <span className="font-medium">Production Ready</span>
-                        <span className="text-emerald-400 font-bold flex items-center gap-1">
-                          ● Active
+                      <div className="mt-7 border-t border-border/60 pt-4">
+                        <span className="font-mono text-xs text-foreground/80">
+                          {feat.spec}
                         </span>
                       </div>
-                    </div>
+                    </article>
                   </Reveal>
                 ))}
               </div>
@@ -317,44 +403,102 @@ function FeaturesPage() {
         </div>
       </section>
 
-      {/* HARDWARE VS CRUIZR CALLOUT */}
-      <section className="mt-24 mx-auto max-w-5xl px-4 sm:px-6 md:px-8">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#111C2E] via-card to-background p-8 md:p-12 shadow-2xl backdrop-blur-xl">
-            <div className="absolute top-0 right-0 h-48 w-48 rounded-full bg-[var(--orange)]/10 blur-3xl pointer-events-none" />
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--orange)]/20 border border-[var(--orange)]/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--orange)] mb-3">
-                <Sparkles size={14} /> The CRUIZR Difference
-              </span>
-              <h3 className="font-heading text-2xl md:text-4xl font-black text-white">
-                Replace ₹25,000+ Hardware with Your Smartphone
-              </h3>
-              <p className="mt-3 text-sm md:text-base text-white/70 leading-relaxed">
-                Traditional Bluetooth helmet mesh communicators lock you into proprietary ecosystems, drop connection after 1.2 km, and cost ₹20,000+ per unit. CRUIZR works with standard earphones, scales to 999 riders, and provides both 0G offline CruizrMesh and unlimited 4G/5G cloud relay.
+      {/* HARDWARE VS CRUIZR COMPARISON TABLE */}
+      <section
+        id="comparison"
+        className="scroll-mt-32 border-t border-border/70 bg-muted/20 py-16 md:py-24"
+      >
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 md:px-8">
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--orange)]">
+                Why Software Wins
               </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link
-                  to="/pricing"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--orange)] px-6 py-3 text-xs md:text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
-                >
-                  <span>Explore Free & Pro Plans</span>
-                  <ArrowRight size={14} />
-                </Link>
+              <h2 className="mt-2 font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl md:text-4xl">
+                Traditional Helmet Intercoms vs. CRUIZR
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Dedicated Bluetooth mesh units lock clubs into expensive
+                hardware and drop off once a pack stretches past a kilometer.
+                Here is how CRUIZR compares on the road.
+              </p>
+            </div>
+
+            <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[560px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border bg-muted/40">
+                      <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        Capability
+                      </th>
+                      <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                        Bluetooth Helmet Units
+                      </th>
+                      <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-[var(--orange)]">
+                        CRUIZR App
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/70">
+                    {COMPARISON_ROWS.map((row) => (
+                      <tr key={row.feature} className="transition-colors hover:bg-muted/20">
+                        <td className="px-6 py-4 font-semibold text-foreground">
+                          {row.feature}
+                        </td>
+                        <td className="px-6 py-4 text-muted-foreground">
+                          <span className="inline-flex items-center gap-2">
+                            <Minus size={14} className="shrink-0 opacity-50" />
+                            {row.hardware}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 font-medium text-foreground">
+                          <span className="inline-flex items-center gap-2">
+                            <Check
+                              size={15}
+                              className="shrink-0 text-[var(--orange)]"
+                            />
+                            {row.cruizr}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
-          </div>
-        </Reveal>
+
+            <div className="mt-8 flex items-center justify-between flex-wrap gap-4">
+              <p className="text-xs text-muted-foreground">
+                Works with any standard wired, neckband, or helmet Bluetooth
+                earphones.
+              </p>
+              <Link
+                to="/pricing"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[var(--orange)] hover:underline"
+              >
+                <span>See Free, PRO &amp; EXPEDITION plans</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
-      {/* CTA SECTION */}
-      <section className="mt-20 border-t border-border/40 bg-dark py-16 sm:py-20 md:py-28">
+      {/* BOTTOM CTA */}
+      <section className="border-t border-border/40 bg-dark py-16 sm:py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 md:px-8">
           <SectionHeading
             invert
-            title={<span className="text-white">Start Riding with Your Crew Today</span>}
+            title={
+              <span className="text-white">
+                Start Riding with Your Crew Today
+              </span>
+            }
             subtitle={
               <span className="text-white/70">
-                Download CRUIZR on Android, set up your garage, and invite your squad onto the live convoy radar.
+                Download CRUIZR on Android, set up your garage, and bring your
+                squad onto the live convoy radar.
               </span>
             }
           />
