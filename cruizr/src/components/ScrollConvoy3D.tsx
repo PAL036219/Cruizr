@@ -318,7 +318,7 @@ export function ScrollConvoy3D() {
         </div>
 
         {/* Bottom Floating Chapter Navigator Pill + Progress */}
-        <div className="absolute inset-x-0 bottom-20 z-20 flex flex-col items-center gap-2 px-4 lg:bottom-5">
+        <div className="absolute inset-x-0 bottom-6 z-20 flex flex-col items-center gap-2 px-4 lg:bottom-5">
           <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0A0E19]/88 p-1.5 shadow-2xl backdrop-blur-md lg:backdrop-blur-xl no-scrollbar">
             {CONVOY_CHAPTERS.map((ch, idx) => {
               const isActive = idx === activeIndex;

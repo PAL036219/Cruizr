@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
-import { MobileNav } from "../components/MobileNav";
 
 function NotFoundComponent() {
   return (
@@ -247,11 +246,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="flex-1 pb-16 md:pb-0">
+        <main className="flex-1">
           <Outlet />
         </main>
         <SiteFooter />
-        <MobileNav />
       </div>
     </QueryClientProvider>
   );
