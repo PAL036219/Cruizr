@@ -102,12 +102,13 @@ export function ConvoyCanvas3D({
     camera.position.copy(KEYFRAMES.hero.pos);
     scene.add(camera);
 
+    const isInitialMobile = width < 1024;
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isInitialMobile,
       alpha: false,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(getClampedDpr(2));
+    renderer.setPixelRatio(getClampedDpr(isInitialMobile ? 1.25 : 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;

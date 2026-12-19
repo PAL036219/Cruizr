@@ -1988,8 +1988,10 @@ export interface PhoneScreenHandle {
  */
 export function createPhoneScreenRenderer(): PhoneScreenHandle {
   const canvas = document.createElement("canvas");
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+  const renderDpr = isMobile ? 1 : DPR;
+  canvas.width = W * renderDpr;
+  canvas.height = H * renderDpr;
   const ctx = canvas.getContext("2d")!;
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -2031,8 +2033,9 @@ export function createPhoneScreenRenderer(): PhoneScreenHandle {
 
   const render = (chapterId: ConvoyChapterId, time: number) => {
     const chapterSwitched = chapterId !== lastChapter;
-    // Cap redraws to ~30 fps when idle on a chapter for smooth GPU performance
-    if (!chapterSwitched && time - lastDraw < 0.033) {
+    // Throttle canvas texture uploads (10 fps on mobile, 24 fps on desktop) to avoid GPU stalls
+    const minInterval = isMobile ? 0.1 : 0.042;
+    if (!chapterSwitched && time - lastDraw < minInterval) {
       return;
     }
 
@@ -2048,7 +2051,7 @@ export function createPhoneScreenRenderer(): PhoneScreenHandle {
     const eased = 1 - Math.pow(1 - enterT, 3);
 
     ctx.save();
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.setTransform(renderDpr, 0, 0, renderDpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
     // Clip to OLED screen bezel radius

@@ -58,9 +58,10 @@ function FallbackHero() {
 export function ScrollConvoy3D() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const progressLabelRef = useRef<HTMLSpanElement>(null);
   const [activeChapterId, setActiveChapterId] = useState<ConvoyChapterId>("hero");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [scrollPercent, setScrollPercent] = useState(0);
 
   const handleChapterChange = useCallback((chapterId: ConvoyChapterId, index: number) => {
     setActiveChapterId(chapterId);
@@ -78,7 +79,13 @@ export function ScrollConvoy3D() {
       const raw = -rect.top / scrollable;
       const clamped = Math.max(0, Math.min(1, raw));
       progressRef.current = clamped;
-      setScrollPercent(Math.round(clamped * 100));
+      const pct = Math.round(clamped * 100);
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`;
+      }
+      if (progressLabelRef.current) {
+        progressLabelRef.current.textContent = `${pct}%`;
+      }
       ticking = false;
     };
 
@@ -312,7 +319,7 @@ export function ScrollConvoy3D() {
 
         {/* Bottom Floating Chapter Navigator Pill + Progress */}
         <div className="absolute inset-x-0 bottom-20 z-20 flex flex-col items-center gap-2 px-4 lg:bottom-5">
-          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0A0E19]/80 p-1.5 shadow-2xl backdrop-blur-xl no-scrollbar">
+          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0A0E19]/88 p-1.5 shadow-2xl backdrop-blur-md lg:backdrop-blur-xl no-scrollbar">
             {CONVOY_CHAPTERS.map((ch, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -341,18 +348,19 @@ export function ScrollConvoy3D() {
             })}
           </div>
 
-          {/* Slim scroll progress bar */}
+          {/* Slim scroll progress bar (updated via ref to avoid React re-renders on scroll) */}
           <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-widest text-white/45">
             <div className="h-[2px] w-32 overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full transition-[width] duration-100"
+                ref={progressBarRef}
+                className="h-full rounded-full"
                 style={{
-                  width: `${scrollPercent}%`,
+                  width: "0%",
                   background: `linear-gradient(90deg, ${activeChapter.accent}, #00D2FF)`,
                 }}
               />
             </div>
-            <span className="tabular-nums">{scrollPercent}%</span>
+            <span ref={progressLabelRef} className="tabular-nums">0%</span>
           </div>
         </div>
       </div>

@@ -227,8 +227,10 @@ export function buildConvoyWorld(): ConvoyWorldHandle {
   // Pre-sample road points for carving the valley floor so terrain never clips road
   const roadSamples = roadCurve.getSpacedPoints(120);
 
-  // 1. PROCEDURAL 3D MOUNTAIN TERRAIN
-  const terrainGeo = new THREE.PlaneGeometry(160, 160, 96, 96);
+  // 1. PROCEDURAL 3D MOUNTAIN TERRAIN (lighter mesh on mobile for smooth 60fps)
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+  const terrainSegs = isMobile ? 44 : 72;
+  const terrainGeo = new THREE.PlaneGeometry(160, 160, terrainSegs, terrainSegs);
   terrainGeo.rotateX(-Math.PI / 2);
   const posAttr = terrainGeo.attributes.position as THREE.BufferAttribute;
 
