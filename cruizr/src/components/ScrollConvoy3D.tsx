@@ -6,7 +6,6 @@ import { ClientOnly3D } from "./three/ClientOnly3D";
 import { ConvoyCanvas3D } from "./three/ConvoyCanvas3D";
 import { CONVOY_CHAPTERS, type ConvoyChapterId } from "./three/types";
 import { WaitlistForm } from "./WaitlistForm";
-import { MotionShowcase } from "./MotionShowcase";
 
 const MOBILE_HEADLINES: Record<ConvoyChapterId, [string, string]> = {
   hero: ["The", "Journey"],
@@ -18,35 +17,20 @@ const MOBILE_HEADLINES: Record<ConvoyChapterId, [string, string]> = {
   outro: ["Ride", "Together"],
 };
 
-function FallbackHero() {
+function SceneBackdrop() {
   return (
-    <div className="relative flex min-h-screen items-center bg-[#07080D] pt-24 pb-16">
+    <div
+      className="relative flex h-full w-full items-center justify-center bg-[#07080D]"
+      aria-hidden
+    >
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: "var(--gradient-radial)" }}
-        aria-hidden
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 45%, rgba(255,107,53,0.14), transparent 58%)",
+        }}
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--orange)]/35 bg-[var(--orange)]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--orange)]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--orange)]" />
-            Works Offline • Zero Hardware Needed
-          </span>
-          <h1 className="mt-5 font-heading text-4xl font-black leading-[1.06] tracking-[-.03em] text-white sm:text-5xl md:text-6xl">
-            Offline Motorcycle Intercom,{" "}
-            <span className="text-gradient">Live Radar &amp; Crash Safety.</span>
-          </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">
-            Turn any phone and earphones into an off-grid 0G mesh intercom with live convoy GPS and automatic Crash SOS.
-          </p>
-          <div className="mt-6">
-            <WaitlistForm />
-          </div>
-        </div>
-        <div>
-          <MotionShowcase />
-        </div>
-      </div>
+      <div className="h-10 w-10 rounded-full border-2 border-white/10 border-t-[var(--orange)] animate-spin opacity-60" />
     </div>
   );
 }
@@ -133,7 +117,7 @@ export function ScrollConvoy3D() {
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Background WebGL 3D Scene (Client-Only + Fallback) */}
         <div className="absolute inset-0">
-          <ClientOnly3D fallback={<FallbackHero />}>
+          <ClientOnly3D fallback={<SceneBackdrop />}>
             {({ reducedMotion }) => (
               <ConvoyCanvas3D
                 progressRef={progressRef}
