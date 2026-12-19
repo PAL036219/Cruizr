@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Mail } from "lucide-react";
+import { Instagram, Mail, ChevronDown } from "lucide-react";
 import logo from "../assets/cruizr-logo.svg";
 import { CruizrWordmark } from "./CruizrWordmark";
 
@@ -31,7 +31,7 @@ export function SiteFooter() {
             <h4 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-white">Product</h4>
             <ul className="space-y-3 text-sm text-white/60">
               <li><Link to="/features" className="hover:text-[var(--orange)]">Features</Link></li>
-              {/* <li><Link to="/pricing" className="hover:text-[var(--orange)]">Pricing</Link></li> */}
+              <li><Link to="/pricing" className="hover:text-[var(--orange)]">Pricing</Link></li>
               <li><Link to="/blog" className="hover:text-[var(--orange)]">Blog & Guides</Link></li>
               <li><Link to="/roadmap" className="hover:text-[var(--orange)]">Roadmap</Link></li>
               <li><Link to="/faq" className="hover:text-[var(--orange)]">FAQ</Link></li>
@@ -52,8 +52,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* SEO DIRECTORY LINKS */}
-        <div className="mt-12 border-t border-white/5 pt-8 grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 text-xs text-white/50">
+        {/* COLLAPSIBLE SEO DIRECTORY (clean footer by default, links remain in DOM) */}
+        <details className="group mt-10 border-t border-white/5 pt-6">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-white/55 transition-colors hover:text-white">
+            <span>Explore Cities, Bikes &amp; Guides</span>
+            <ChevronDown
+              size={15}
+              className="transition-transform duration-300 group-open:rotate-180"
+            />
+          </summary>
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 text-xs text-white/50">
           <div>
             <h5 className="font-semibold text-white/80 mb-3 uppercase tracking-wider">Biker Cities</h5>
             <div className="flex flex-wrap gap-x-3 gap-y-2">
@@ -182,9 +190,10 @@ export function SiteFooter() {
               <Link to={"/blog/how-to-find-motorcycle-rides-near-me" as any} className="hover:text-[var(--orange)]">Find Rides</Link>
             </div>
           </div>
-        </div>
+          </div>
+        </details>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40 md:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40 md:flex-row">
           <p>© {new Date().getFullYear()} CRUIZR. All rights reserved.</p>
           <p>Ride safe. Ride together.</p>
         </div>

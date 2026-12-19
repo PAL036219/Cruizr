@@ -15,8 +15,6 @@ import {
   Volume2,
   Clock,
   ChevronRight,
-  Gift,
-  Share2,
   ArrowRight,
 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
@@ -32,12 +30,12 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Explore CRUIZR plans: Free Forever (₹0), 24-Hour Weekend Day Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION Road Captain Tier (₹499/mo). Share with 7 riders to get 1 Month CRUIZR PRO Free!",
+          "Explore CRUIZR plans: Free Forever (₹0), 24-Hour Weekend Day Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION Road Captain Tier (₹379/mo). Every new download gets a FREE 7-Day CRUIZR PRO Pass!",
       },
       {
         name: "keywords",
         content:
-          "motorcycle app pricing, CRUIZR PRO, cruizrmesh pricing, free motorcycle intercom app, motorcycle day pass, road captain app, motorcycle convoy sponsorship, motorcycle trip planner price, biker app plans India, free cruizr pro referral offer",
+          "motorcycle app pricing, CRUIZR PRO, cruizrmesh pricing, free motorcycle intercom app, motorcycle day pass, road captain app, motorcycle trip planner price, biker app plans India, free 7-day pro trial",
       },
       {
         property: "og:title",
@@ -46,7 +44,7 @@ export const Route = createFileRoute("/pricing")({
       {
         property: "og:description",
         content:
-          "Pick the perfect plan for your ride. Free Starter Pack, 24-Hour Weekend Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION (₹499/mo). Plus, refer 7 friends for 1 Month Free PRO!",
+          "Pick the perfect plan for your ride. Free Starter Pack, 24-Hour Weekend Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION (₹379/mo). Plus, every new download gets a FREE 7-Day CRUIZR PRO Pass!",
       },
       { property: "og:url", content: "https://www.cruizr.in/pricing" },
       {
@@ -70,7 +68,7 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "twitter:description",
         content:
-          "Choose your tier: Free Forever (₹0), 24H Pass (₹49), PRO (₹159/mo), or EXPEDITION (₹499/mo). Refer 7 riders to unlock 1 Month of Free PRO!",
+          "Choose your tier: Free Forever (₹0), 24H Pass (₹49), PRO (₹159/mo), or EXPEDITION (₹379/mo). Every new download gets a FREE 7-Day PRO Pass!",
       },
       {
         name: "twitter:image",
@@ -91,7 +89,7 @@ export const Route = createFileRoute("/pricing")({
               url: "https://www.cruizr.in/pricing",
               name: "CRUIZR Pricing & Plans — Free, Day Pass, PRO & Expedition",
               description:
-                "Official pricing for CRUIZR motorcycle companion app: Free Starter, 24-Hour Day Pass, CRUIZR PRO, and EXPEDITION Road Captain tier with special 7-rider referral unlock.",
+                "Official pricing for CRUIZR motorcycle companion app: Free Starter, 24-Hour Day Pass, CRUIZR PRO, and EXPEDITION Road Captain tier with a Free 7-Day PRO Pass on download.",
               isPartOf: { "@id": "https://www.cruizr.in/#website" },
               breadcrumb: {
                 "@type": "BreadcrumbList",
@@ -153,7 +151,6 @@ const PLANS: Plan[] = [
       "Turn-by-Turn GPS Navigation & HUD (Speedometer, Compass, Lean-Angle)",
       "7-Rider Convoy Group (Create or join group rides up to 7 bikes)",
       "15 Free Voice Minutes per week over cloud relay",
-      "Full Convoy Leader Pass support (Free unlimited intercom when lead has EXPEDITION)",
       "Native High-G Emergency Crash Alert with 1-tap WhatsApp & SMS GPS pin",
       "Daily Leaderboard & Radar (Live nearby biker beacons)",
       "Virtual Bike Garage (Odometer, service dates, PUC & insurance expiry)",
@@ -265,7 +262,7 @@ const PLANS: Plan[] = [
     tagline: "Club & Road Captain Tier",
     badge: "👑 CAPTAIN'S CHOICE",
     priceDisplay: {
-      monthly: "₹499",
+      monthly: "₹379",
       yearly: "₹4,499",
       subtext: "per month",
       savingsBadge: "Save 25% with Annual",
@@ -274,9 +271,7 @@ const PLANS: Plan[] = [
       "Road Captains, Motorcycle Clubs (MCs), Touring Organizers & Marshals.",
     colorScheme: "purple",
     features: [
-      "👑 CONVOY LEADER PASS: When you host, all joined riders get unlimited cloud & mesh intercom 100% free on your pass!",
       "Road Captain Priority PTT (Rank 90–100 — Highest mic priority; instantly mutes lower tiers for safety)",
-      "1-Minute Convoy Clock Engine (Only 1 host minute deducted per elapsed minute for the entire convoy)",
       "All-India Offline 3D Vector Maps (Complete nationwide offline map packs)",
       "Priority Emergency Dispatch (Instant multi-contact crash broadcasting)",
       "Exclusive Purple Elite Club Badge & Verified Club Host Tag",
@@ -284,11 +279,6 @@ const PLANS: Plan[] = [
       "Full access to all Pro features with maximum tier precedence",
     ],
     highlightFeatures: [
-      {
-        icon: Sparkles,
-        title: "Convoy Sponsorship",
-        desc: "Host a ride and sponsor unlimited talk-time for every rider in your convoy 100% free.",
-      },
       {
         icon: Flame,
         title: "Captain Priority (Rank 90-100)",
@@ -298,6 +288,11 @@ const PLANS: Plan[] = [
         icon: MapPin,
         title: "All-India Offline 3D",
         desc: "Nationwide high-resolution vector and topographic offline maps.",
+      },
+      {
+        icon: ShieldAlert,
+        title: "Priority Crash Dispatch",
+        desc: "Instant multi-contact emergency broadcasting with live GPS telemetry.",
       },
     ],
     ctaText: "Get Expedition Tier",
@@ -362,14 +357,6 @@ const COMPARISON_ROWS = [
     hint: "Active audio filtering for full-face and modular helmets",
   },
   {
-    feature: "Sponsor Entire Convoy Free",
-    free: "❌",
-    dayPass: "❌",
-    pro: "❌",
-    expedition: "👑 YES (Convoy Pass)",
-    hint: "Every joined rider talks unlimited on the Road Captain's pass",
-  },
-  {
     feature: "PTT Floor Priority",
     free: "Rank 10 (Rider)",
     dayPass: "Rank 10 (Rider)",
@@ -420,51 +407,38 @@ function PricingPage() {
                   <span className="text-gradient">Engineered for Motorcycle Clubs</span>
                 </>
               }
-              subtitle="Start 100% free forever. Upgrade on-demand for weekend sprints, daily commuting, or full convoy sponsorship."
+              subtitle="Every new download gets a FREE 7-Day CRUIZR PRO Pass! Start free forever, or upgrade anytime for weekend sprints and Road Captain touring."
             />
           </div>
         </Reveal>
 
-        {/* =========================================================================
-            VIRAL REFERRAL OFFER BANNER: SHARE WITH 7 PEOPLE -> GET 1 MONTH FREE PRO
-            ========================================================================= */}
-        <Reveal delay={100} className="mt-8 max-w-5xl mx-auto">
-          <div className="relative overflow-hidden rounded-3xl border-2 border-[var(--orange)]/50 bg-gradient-to-r from-[var(--orange)]/20 via-card/90 to-amber-500/15 p-6 md:p-8 shadow-2xl backdrop-blur-xl">
-            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[var(--orange)]/25 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-amber-500/25 blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-start gap-4 text-left">
-                <div className="h-14 w-14 shrink-0 rounded-2xl bg-gradient-to-br from-[var(--orange)] to-amber-500 p-0.5 shadow-lg flex items-center justify-center">
-                  <div className="h-full w-full rounded-[14px] bg-[#0A0A0A] flex items-center justify-center">
-                    <Gift className="h-7 w-7 text-[var(--orange)] animate-pulse" />
-                  </div>
+        {/* FREE 7-DAY PRO PASS BANNER */}
+        <Reveal delay={80} className="mt-8 max-w-5xl mx-auto">
+          <div className="relative overflow-hidden rounded-3xl border border-emerald-500/45 bg-gradient-to-r from-emerald-500/15 via-card/90 to-[#00D2FF]/15 p-5 md:p-6 shadow-xl backdrop-blur-xl">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+              <div className="flex items-center gap-3.5">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-500/20 text-emerald-400">
+                  <Sparkles size={20} />
                 </div>
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--orange)]/20 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--orange)] mb-1.5">
-                    <Share2 size={12} /> Special Rider Invite Offer
-                  </div>
-                  <h3 className="font-heading text-xl md:text-2xl font-black text-foreground">
-                    Share with 7 Riders — Get <span className="text-gradient">CRUIZR PRO Free</span> for 1 Month!
+                  <span className="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-400 mb-1">
+                    Launch Offer • No Card Required
+                  </span>
+                  <h3 className="font-heading text-lg md:text-xl font-black text-foreground">
+                    Download Today — Get a <span className="text-emerald-400">FREE 7-Day CRUIZR PRO Pass</span>
                   </h3>
-                  <p className="text-xs md:text-sm text-muted-foreground mt-1 max-w-xl">
-                    Invite 7 biking buddies to join CRUIZR. As soon as they install and sign in with your link or code, your account is instantly upgraded to <strong>CRUIZR PRO (worth ₹159)</strong> 100% free. Unlimited CruizrMesh, AI wind noise gate, and 999-rider convoys unlocked!
+                  <p className="text-xs text-muted-foreground">
+                    Every new rider automatically unlocks unlimited CruizrMesh, AI wind gate, and 999-rider convoys for 7 days.
                   </p>
                 </div>
               </div>
-
-              <div className="shrink-0 w-full md:w-auto flex flex-col sm:flex-row md:flex-col items-center gap-3">
-                <a
-                  href="#download-section"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--orange)] to-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:shadow-orange-500/25 hover:scale-[1.02] transition-all"
-                >
-                  <span>Claim Offer in App</span>
-                  <ArrowRight size={16} />
-                </a>
-                <span className="text-[11px] text-muted-foreground tracking-wide">
-                  ⚡ Instant activation in Garage profile
-                </span>
-              </div>
+              <a
+                href="#download-section"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-5 py-2.5 text-xs md:text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.03]"
+              >
+                <span>Claim Free Trial</span>
+                <ArrowRight size={14} />
+              </a>
             </div>
           </div>
         </Reveal>
@@ -781,7 +755,7 @@ function PricingPage() {
               Ready to Ride with Your Pack?
             </h3>
             <p className="text-sm md:text-base text-muted-foreground mt-2 mb-8 max-w-lg mx-auto">
-              Download CRUIZR on Android, set up your garage, and start your first 7-rider convoy today. Share with 7 friends to enjoy 1 Month of Free CRUIZR PRO!
+              Download CRUIZR on Android, set up your garage, and claim your FREE 7-Day CRUIZR PRO Pass instantly!
             </p>
             <div className="flex justify-center">
               <StoreBadges />

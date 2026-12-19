@@ -29,7 +29,7 @@ export const Route = createFileRoute("/features")({
       {
         name: "description",
         content:
-          "Explore all CRUIZR production features: 0G Offline CruizrMesh P2P intercom, live GPS convoy radar, 999-rider peloton groups, high-G crash SOS, Virtual Bike Garage, and Convoy Sponsorship.",
+          "Explore all CRUIZR production features: 0G Offline CruizrMesh P2P intercom, live GPS convoy radar, 999-rider peloton groups, high-G crash SOS, Virtual Bike Garage, and My Riding Map heatmap.",
       },
       {
         name: "keywords",
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/features")({
       {
         property: "og:description",
         content:
-          "India's dedicated motorcycle group riding platform: 0G CruizrMesh, live convoy radar, 120 km/h AI wind gate, high-G crash SOS, and Convoy Leader Pass.",
+          "India's dedicated motorcycle group riding platform: 0G CruizrMesh, live convoy radar, 120 km/h AI wind gate, high-G crash SOS, and personal riding heatmap.",
       },
       { property: "og:url", content: "https://www.cruizr.in/features" },
       {
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/features")({
       {
         name: "twitter:description",
         content:
-          "Live convoy radar, 0G CruizrMesh P2P intercom, high-G crash SOS, 999-rider convoys, and Convoy Leader Pass.",
+          "Live convoy radar, 0G CruizrMesh P2P intercom, high-G crash SOS, 999-rider convoys, and personal riding map heatmap.",
       },
       {
         name: "twitter:image",
@@ -152,10 +152,10 @@ const FEATURE_CATEGORIES = [
       },
       {
         icon: Crown,
-        title: "PTT Floor Priority & Convoy Sponsorship",
+        title: "PTT Floor Priority",
         tag: "Marshal Control",
-        spec: "Ranks 10 / 80 / 90–100 • Leader-sponsored talk",
-        body: "Clear hierarchy for large rides: Rank 10 Riders, Rank 80 PRO Marshals, and Rank 90–100 Road Captains. With EXPEDITION, the Road Captain's pass covers unlimited talk time for every joined rider.",
+        spec: "Ranks 10 / 80 / 90–100 • Instant safety override",
+        body: "Clear hierarchy for large rides: Rank 10 Riders, Rank 80 PRO Marshals, and Rank 90–100 Road Captains so critical safety calls always cut through convoy chatter.",
       },
     ],
   },
@@ -401,6 +401,38 @@ function FeaturesPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* MY RIDING MAP & HEATMAP SPOTLIGHT */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 md:px-8 md:pb-24">
+        <Reveal>
+          <div className="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-500/10 via-card to-card p-6 sm:p-8 md:p-10">
+            <div className="grid gap-6 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-8">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">
+                  New • Personal Exploration
+                </span>
+                <h2 className="mt-2 font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+                  My Riding Map &amp; Route Coverage Heatmap
+                </h2>
+                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  See every highway, ghat, and state you have conquered on one glowing dark cartographic India map. Filter by This Week, This Month, or All Time, compare coverage with top riders, and track total km, ride time, average speed, and rides completed.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-3 md:col-span-4">
+                {[
+                  { value: "14+", label: "States tracked" },
+                  { value: "3 Modes", label: "My Map • #1 • Compare" },
+                ].map((stat) => (
+                  <div key={stat.label} className="rounded-xl border border-border bg-background/70 p-4 text-center">
+                    <div className="font-heading text-lg font-black text-foreground">{stat.value}</div>
+                    <div className="mt-0.5 text-[11px] text-muted-foreground">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* HARDWARE VS CRUIZR COMPARISON TABLE */}

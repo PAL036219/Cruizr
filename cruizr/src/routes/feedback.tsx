@@ -1,20 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Send, MessageSquare, ClipboardList, Activity, CreditCard, Rocket, FileText } from "lucide-react";
+import { Send, MessageSquare } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { Label } from "../components/ui/label";
 import { RadioGroup, RadioGroupItem } from "../components/ui/radio-group";
-import { Checkbox } from "../components/ui/checkbox";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../components/ui/select";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/feedback")({
@@ -112,252 +104,102 @@ function Feedback() {
   };
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-20 md:pt-32">
-      <div className="mx-auto max-w-4xl px-5 md:px-8">
+    <div className="min-h-screen bg-background pt-24 pb-24 md:pt-32">
+      <div className="mx-auto max-w-2xl px-5 md:px-8">
         <Reveal>
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-white/5 px-4 py-1.5 text-xs font-semibold text-[var(--orange)] shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold text-[var(--orange)] shadow-sm">
               <MessageSquare size={14} />
-              <span>We value your input</span>
+              <span>Quick Feedback</span>
             </div>
-            <h1 className="mt-6 font-heading text-4xl font-black tracking-tight text-foreground md:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-heading text-4xl font-black tracking-tight text-foreground md:text-5xl">
               Help us build <span className="text-gradient">better rides</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-lg text-lg text-muted-foreground">
-              Your detailed feedback directly shapes the CRUIZR roadmap. Tell us how you ride and what you need most.
+            <p className="mx-auto mt-3 max-w-md text-base text-muted-foreground">
+              Share an idea, report a bug, or tell us what you'd love to see next. Takes less than 30 seconds.
             </p>
           </div>
         </Reveal>
 
-        <Reveal delay={150}>
-          <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-elegant)]">
-            <form onSubmit={handleSubmit} className="p-6 md:p-12">
-              <div className="space-y-16">
-                
-                {/* 1. Usage context */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-3 border-b border-border pb-4 text-xl font-bold text-foreground">
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--orange)]/10 text-[var(--orange)]">
-                      <ClipboardList size={20} />
+        <Reveal delay={120}>
+          <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-elegant)]">
+            <form onSubmit={handleSubmit} className="space-y-6 p-6 md:p-10">
+              {/* Type */}
+              <div className="space-y-3">
+                <Label className="text-sm font-semibold text-foreground">
+                  What is this about?
+                </Label>
+                <RadioGroup
+                  defaultValue="feature-idea"
+                  name="feedback-type"
+                  className="grid gap-2.5 sm:grid-cols-3"
+                >
+                  {[
+                    { value: "feature-idea", label: "Feature Idea" },
+                    { value: "bug-report", label: "Bug Report" },
+                    { value: "general", label: "General" },
+                  ].map((option) => (
+                    <div
+                      key={option.value}
+                      className="flex items-center space-x-2 rounded-xl border border-border bg-background px-3.5 py-3 transition-colors hover:border-[var(--orange)]/40 hover:bg-muted/40"
+                    >
+                      <RadioGroupItem value={option.value} id={`type-${option.value}`} />
+                      <Label
+                        htmlFor={`type-${option.value}`}
+                        className="w-full cursor-pointer text-sm font-medium"
+                      >
+                        {option.label}
+                      </Label>
                     </div>
-                    <h2>1. Usage Context</h2>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">How often do you ride?</Label>
-                    <RadioGroup defaultValue="weekends" name="ride-frequency" className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-                      {["Daily", "Few times a week", "Weekends only", "Rarely"].map((option) => (
-                        <div key={option} className="flex items-center space-x-2 rounded-lg border border-border bg-background p-3 hover:bg-muted/50">
-                          <RadioGroupItem value={option.toLowerCase().replace(/ /g, '-')} id={`freq-${option}`} />
-                          <Label htmlFor={`freq-${option}`} className="w-full cursor-pointer font-medium">{option}</Label>
-                        </div>
-                      ))}
-                    </RadioGroup>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">Which CRUIZR features have you used? (Select all that apply)</Label>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {["GPS group tracking", "Intercom", "Riding clubs", "Live streaming", "Offline maps"].map((feature) => (
-                        <div key={feature} className="flex items-center space-x-3 rounded-lg border border-border bg-background p-4 hover:bg-muted/50">
-                          <Checkbox id={`feature-${feature}`} name={`Feature Used: ${feature}`} value="Yes" />
-                          <Label htmlFor={`feature-${feature}`} className="w-full cursor-pointer font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                            {feature}
-                          </Label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">Do you usually ride solo, in a small group, or with a club?</Label>
-                    <RadioGroup defaultValue="small-group" name="group-size" className="grid gap-3 sm:grid-cols-3">
-                      {["Solo", "Small group", "Club"].map((option) => (
-                        <div key={option} className="flex items-center space-x-2 rounded-lg border border-border bg-background p-3 hover:bg-muted/50">
-                          <RadioGroupItem value={option.toLowerCase().replace(/ /g, '-')} id={`group-${option}`} />
-                          <Label htmlFor={`group-${option}`} className="w-full cursor-pointer font-medium">{option}</Label>
-                        </div>
-                      ))}
-                    </RadioGroup>
-                  </div>
-                </div>
-
-                {/* 2. Signal/mesh relevance */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-3 border-b border-border pb-4 text-xl font-bold text-foreground">
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-blue-500/10 text-blue-500">
-                      <Activity size={20} />
-                    </div>
-                    <h2>2. Connectivity on the Road</h2>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">How often do you ride through low or no-signal areas (highways, hills, rural stretches)?</Label>
-                    <Select defaultValue="sometimes" name="no-signal-frequency">
-                      <SelectTrigger className="h-14 bg-background text-base">
-                        <SelectValue placeholder="Select frequency..." />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="often">Often (Almost every long ride)</SelectItem>
-                        <SelectItem value="sometimes">Sometimes (Occasionally lose signal)</SelectItem>
-                        <SelectItem value="rarely">Rarely (Mostly ride in cities)</SelectItem>
-                        <SelectItem value="never">Never (Always have full signal)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">Have you ever lost intercom connection with your group due to bad signal?</Label>
-                    <RadioGroup defaultValue="occasionally" name="lost-intercom" className="grid gap-3 sm:grid-cols-3">
-                      {["Yes, often", "Occasionally", "Never"].map((option) => (
-                        <div key={option} className="flex items-center space-x-2 rounded-lg border border-border bg-background p-3 hover:bg-muted/50">
-                          <RadioGroupItem value={option.toLowerCase().replace(/ /g, '-')} id={`intercom-${option}`} />
-                          <Label htmlFor={`intercom-${option}`} className="w-full cursor-pointer font-medium">{option}</Label>
-                        </div>
-                      ))}
-                    </RadioGroup>
-                  </div>
-                </div>
-
-                {/* 3. Pricing & willingness to pay */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-3 border-b border-border pb-4 text-xl font-bold text-foreground">
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500/10 text-emerald-500">
-                      <CreditCard size={20} />
-                    </div>
-                    <h2>3. Pricing & Preferences</h2>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">Which would you prefer for premium features?</Label>
-                    <RadioGroup defaultValue="monthly" name="pricing-preference" className="grid gap-3 sm:grid-cols-2">
-                      <div className="flex items-center space-x-2 rounded-lg border border-border bg-background p-4 hover:bg-muted/50">
-                        <RadioGroupItem value="pay-per-ride" id="price-ride" />
-                        <Label htmlFor="price-ride" className="w-full cursor-pointer font-medium">Pay-per-ride pass</Label>
-                      </div>
-                      <div className="flex items-center space-x-2 rounded-lg border border-border bg-background p-4 hover:bg-muted/50">
-                        <RadioGroupItem value="monthly" id="price-monthly" />
-                        <Label htmlFor="price-monthly" className="w-full cursor-pointer font-medium">Monthly subscription</Label>
-                      </div>
-                    </RadioGroup>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">What's the most you'd pay per month for offline mesh intercom + off-grid SOS?</Label>
-                    <Select defaultValue="50-99" name="willingness-to-pay">
-                      <SelectTrigger className="h-14 bg-background text-base">
-                        <SelectValue placeholder="Select amount..." />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="0">₹0 (Wouldn't pay)</SelectItem>
-                        <SelectItem value="1-49">₹1 - ₹49</SelectItem>
-                        <SelectItem value="50-99">₹50 - ₹99</SelectItem>
-                        <SelectItem value="100-149">₹100 - ₹149</SelectItem>
-                        <SelectItem value="more">More than ₹150</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">Would you rather pay individually, or would your riding club pay for a group/club plan?</Label>
-                    <RadioGroup defaultValue="individually" name="payment-method" className="grid gap-3 sm:grid-cols-2">
-                      <div className="flex items-center space-x-2 rounded-lg border border-border bg-background p-4 hover:bg-muted/50">
-                        <RadioGroupItem value="individually" id="pay-indiv" />
-                        <Label htmlFor="pay-indiv" className="w-full cursor-pointer font-medium">Pay individually</Label>
-                      </div>
-                      <div className="flex items-center space-x-2 rounded-lg border border-border bg-background p-4 hover:bg-muted/50">
-                        <RadioGroupItem value="club" id="pay-club" />
-                        <Label htmlFor="pay-club" className="w-full cursor-pointer font-medium">Club/Group plan</Label>
-                      </div>
-                    </RadioGroup>
-                  </div>
-                </div>
-
-                {/* 4. Feature priorities */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-3 border-b border-border pb-4 text-xl font-bold text-foreground">
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-purple-500/10 text-purple-500">
-                      <Rocket size={20} />
-                    </div>
-                    <h2>4. Feature Roadmap Priorities</h2>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-base font-semibold">Select your TOP 2 most wanted upcoming features:</Label>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {["Offline mesh intercom", "Club management tools", "Invite-only paid rides", "GoPro telemetry overlay", "Offline 3D map downloads"].map((feature) => (
-                        <div key={feature} className="flex items-center space-x-3 rounded-lg border border-border bg-background p-4 hover:bg-muted/50">
-                          <Checkbox id={`priority-${feature}`} name={`Top Priority: ${feature}`} value="Yes" />
-                          <Label htmlFor={`priority-${feature}`} className="w-full cursor-pointer font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                            {feature}
-                          </Label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 5. Open feedback */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-3 border-b border-border pb-4 text-xl font-bold text-foreground">
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--orange)]/10 text-[var(--orange)]">
-                      <FileText size={20} />
-                    </div>
-                    <h2>5. Open Feedback</h2>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label htmlFor="one-thing" className="text-base font-semibold">What's the one thing that would make you use CRUIZR more?</Label>
-                    <Textarea
-                      id="one-thing"
-                      name="Requested Feature"
-                      placeholder="Share your thoughts..."
-                      className="min-h-[120px] resize-y bg-background text-base"
-                    />
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label htmlFor="bugs" className="text-base font-semibold">Any bugs or issues you've run into? (Optional)</Label>
-                    <Textarea
-                      id="bugs"
-                      name="Bug Report"
-                      placeholder="Describe any issues, crashes, or weird behavior..."
-                      className="min-h-[100px] resize-y bg-background text-base"
-                    />
-                  </div>
-                </div>
-
-                {/* Contact info (optional) */}
-                <div className="space-y-4 border-t border-border pt-8">
-                  <p className="text-sm text-muted-foreground">
-                    If you'd like us to follow up with you about your feedback, leave your email (optional).
-                  </p>
-                  <div className="max-w-md">
-                    <Input id="email" name="Email" type="email" placeholder="your@email.com" className="h-12 bg-background" />
-                  </div>
-                </div>
-
-                <div className="pt-6">
-                  <Button 
-                    type="submit" 
-                    disabled={isSubmitting}
-                    className="h-14 w-full rounded-full bg-[var(--orange)] text-lg font-bold text-white transition-all hover:scale-[1.02] hover:bg-[#e0561b] hover:shadow-[0_8px_30px_rgba(255,107,43,0.3)] md:w-auto md:px-12"
-                  >
-                    {isSubmitting ? (
-                      <div className="flex items-center gap-2">
-                        <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-white" />
-                        <span>Submitting Survey...</span>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-2">
-                        <Send size={20} />
-                        <span>Submit Feedback Survey</span>
-                      </div>
-                    )}
-                  </Button>
-                </div>
-                
+                  ))}
+                </RadioGroup>
               </div>
+
+              {/* Message */}
+              <div className="space-y-2.5">
+                <Label htmlFor="message" className="text-sm font-semibold text-foreground">
+                  Your feedback
+                </Label>
+                <Textarea
+                  id="message"
+                  name="Message"
+                  required
+                  placeholder="Tell us what's working well, what broke, or what feature you want..."
+                  className="min-h-[140px] resize-y rounded-xl bg-background text-sm sm:text-base"
+                />
+              </div>
+
+              {/* Optional Email */}
+              <div className="space-y-2.5">
+                <Label htmlFor="email" className="text-sm font-semibold text-foreground">
+                  Email <span className="font-normal text-muted-foreground">(optional)</span>
+                </Label>
+                <Input
+                  id="email"
+                  name="Email"
+                  type="email"
+                  placeholder="your@email.com"
+                  className="h-12 rounded-xl bg-background"
+                />
+              </div>
+
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="h-12 w-full rounded-full bg-[var(--orange)] text-sm font-bold text-white transition-all hover:scale-[1.01] hover:bg-[#e0561b] hover:shadow-[0_8px_24px_rgba(255,107,43,0.3)] sm:text-base"
+              >
+                {isSubmitting ? (
+                  <div className="flex items-center gap-2">
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/25 border-t-white" />
+                    <span>Sending...</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <Send size={17} />
+                    <span>Send Feedback</span>
+                  </div>
+                )}
+              </Button>
             </form>
           </div>
         </Reveal>

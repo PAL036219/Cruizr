@@ -149,7 +149,7 @@ function Roadmap() {
         "Free Starter Pack (₹0): Turn-by-Turn GPS HUD, 7-rider convoys, and 15 free voice minutes/week.",
         "24-Hour Day Pass (₹49): Unlimited CruizrMesh and AI noise gate for weekend runs with zero auto-renewal.",
         "CRUIZR PRO (₹159/mo): Unlimited CruizrMesh, 999-rider peloton convoy, and Marshal Priority (Rank 80).",
-        "EXPEDITION (₹499/mo): Complete Convoy Leader Pass, Captain Priority (Rank 90-100), and All-India offline 3D maps.",
+        "EXPEDITION (₹379/mo): Captain Priority (Rank 90-100), Priority Emergency Dispatch, and All-India offline 3D maps.",
       ],
       color: "text-emerald-400",
       bg: "bg-emerald-500/10",

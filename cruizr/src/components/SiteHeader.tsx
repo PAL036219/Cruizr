@@ -8,7 +8,7 @@ import { CruizrWordmark } from "./CruizrWordmark";
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/features", label: "Features" },
-  // { to: "/pricing", label: "Pricing" },
+  { to: "/pricing", label: "Pricing" },
   { to: "/blog", label: "Blog" },
   { to: "/roadmap", label: "Roadmap" },
   { to: "/about", label: "About" },
@@ -17,19 +17,11 @@ const NAV = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === "/";
 
-  // Only use transparent/white mode on the homepage hero
-  const isTransparent = isHome && !scrolled;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  // Keep header transparent across the entire dark 3D homepage
+  const isTransparent = isHome;
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {

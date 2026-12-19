@@ -22,7 +22,7 @@ const faqs = [
   {
     question: "Is CRUIZR free to use?",
     answer:
-      "Yes. CRUIZR offers a Free Tier (Starter Pack) that is ₹0 / Free Forever. It includes Turn-by-Turn GPS HUD, 7-rider convoys, 15 free voice minutes per week over cloud relay, native emergency crash SOS, and a virtual bike garage. Paid upgrades include the 24-Hour Day Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION (₹499/mo) which sponsors your entire convoy.",
+      "Yes. CRUIZR offers a Free Tier (Starter Pack) that is ₹0 / Free Forever. It includes Turn-by-Turn GPS HUD, 7-rider convoys, 15 free voice minutes per week over cloud relay, native emergency crash SOS, and a virtual bike garage. Paid upgrades include the 24-Hour Day Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION (₹379/mo) with Road Captain priority and All-India offline maps.",
   },
   {
     question: "Is CRUIZR available on Android and iOS?",
@@ -324,7 +324,7 @@ const faqs = [
   {
     question: "Does CRUIZR have a premium plan or ads?",
     answer:
-      "CRUIZR is free to use forever with our Free Starter Pack. For power riders and clubs, we offer three upgrade tiers: the 24-Hour Day Pass (₹49) for weekend warriors, CRUIZR PRO (₹159/mo or ₹1,499/yr) with unlimited CruizrMesh and 999-rider convoys, and EXPEDITION (₹499/mo or ₹4,499/yr) which lets Road Captains sponsor unlimited intercom for their entire convoy. For the full breakdown, visit our pricing page.",
+      "CRUIZR is free to use forever with our Free Starter Pack. For power riders and clubs, we offer three upgrade tiers: the 24-Hour Day Pass (₹49) for weekend warriors, CRUIZR PRO (₹159/mo or ₹1,499/yr) with unlimited CruizrMesh and 999-rider convoys, and EXPEDITION (₹379/mo or ₹4,499/yr) with Road Captain Priority PTT and All-India offline 3D maps. For the full breakdown, visit our pricing page.",
   },
 ];
 

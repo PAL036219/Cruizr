@@ -1,17 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Radio,
-  ShieldAlert,
-  ArrowRight,
-  Check,
-  Navigation,
-} from "lucide-react";
-import heroImg from "../assets/hero-riders.jpg";
-import heroVideo from "../assets/hero-video.mp4";
+import { ArrowRight } from "lucide-react";
+import { ScrollConvoy3D } from "../components/ScrollConvoy3D";
+import { Scroll3DSection, Scroll3DDepth } from "../components/Scroll3D";
 import { WaitlistForm } from "../components/WaitlistForm";
-import { MotionShowcase } from "../components/MotionShowcase";
-import { SectionHeading } from "../components/SectionHeading";
-import { Reveal } from "../components/Reveal";
 import {
   Accordion,
   AccordionContent,
@@ -124,7 +115,7 @@ export const Route = createFileRoute("/")({
                   name: "Is CRUIZR free?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Yes. CRUIZR offers a Free Starter Pack that is ₹0 / Free Forever with GPS HUD, 7-rider convoys, 15 weekly cloud intercom minutes, garage alerts, and high-G crash SOS. We also offer a ₹49 24-Hour Weekend Day Pass, CRUIZR PRO (₹159/mo), and EXPEDITION (₹499/mo) with full Convoy Sponsorship.",
+                    text: "Yes. CRUIZR offers a Free Starter Pack that is ₹0 / Free Forever with GPS HUD, 7-rider convoys, 15 weekly cloud intercom minutes, garage alerts, and high-G crash SOS. We also offer a ₹49 24-Hour Weekend Day Pass, CRUIZR PRO (₹159/mo), and EXPEDITION (₹379/mo) with Road Captain priority and All-India offline maps.",
                   },
                 },
                 {
@@ -172,337 +163,108 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative min-h-[780px] overflow-hidden bg-dark md:min-h-[820px]">
-        <video
-          className="absolute inset-0 h-full w-full scale-105 object-cover"
-          src={heroVideo}
-          poster={heroImg}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden
-        />
+      <ScrollConvoy3D />
+
+      {/* COMPACT CLOSING BAND: PROOF STATS + FAQ + FINAL CTA */}
+      <Scroll3DSection glowColor="#FF6B35" className="bg-[#07080D] text-white border-t border-white/10 py-16 md:py-24">
         <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(90deg, rgba(10,10,20,.94) 0%, rgba(10,10,20,.68) 48%, rgba(10,10,20,.28) 100%), linear-gradient(0deg, rgba(10,10,20,.95) 0%, transparent 48%)" }}
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at bottom, rgba(255,107,53,0.18), transparent 62%)",
+          }}
           aria-hidden
         />
-        <div
-          className="absolute inset-0"
-          style={{ background: "var(--gradient-radial)" }}
-          aria-hidden
-        />
-        <div className="relative mx-auto flex min-h-[780px] max-w-7xl items-center px-5 pb-20 pt-28 md:min-h-[820px] md:px-8 md:pt-24">
-          <div className="max-w-3xl">
-            <div
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--orange)]/35 bg-[var(--orange)]/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--orange)] backdrop-blur-md shadow-[0_0_24px_rgba(255,107,53,0.2)]"
-              style={{ animation: "fade-in 0.8s ease-out both" }}
-            >
-              <span className="flex h-2 w-2 rounded-full bg-[var(--orange)] animate-pulse" />
-              <span>Works Offline • Zero Hardware Needed</span>
-            </div>
-            <h1
-              className="mt-5 font-heading text-3xl font-black leading-[1.06] tracking-[-.03em] text-white sm:text-5xl md:text-6xl lg:text-[4.6rem]"
-              style={{ animation: "fade-up 0.9s ease-out 0.1s both" }}
-            >
-              Offline Motorcycle Intercom, <span className="text-gradient">Live Radar &amp; Crash Safety.</span>
-            </h1>
-            <p
-              className="mt-3 max-w-lg text-sm leading-relaxed text-white/80 sm:text-base"
-              style={{ animation: "fade-up 0.9s ease-out 0.25s both" }}
-            >
-              Turn any phone and earphones into an off-grid intercom with live convoy GPS and automatic Crash SOS.
-            </p>
-
-            <div
-              className="mt-6"
-              style={{ animation: "fade-up 0.9s ease-out 0.35s both" }}
-            >
-              <WaitlistForm />
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-medium text-white/85">
-              {[
-                "Zero-Hardware Intercom",
-                "Works Offline (0G Mesh)",
-                "Automatic Crash SOS",
-                "Live Convoy Radar",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-md"
-                >
-                  <Check size={13} className="text-[var(--orange)] shrink-0" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MAIN MOAT: 3 CORE PILLARS */}
-      <section className="relative overflow-hidden bg-[#111C2E] text-white py-16 md:py-24 border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--orange)]/15 border border-[var(--orange)]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[var(--orange)]">
-                Why CRUIZR
-              </span>
-              <h2 className="mt-4 font-heading text-3xl font-black md:text-5xl tracking-tight text-white">
-                Built for <span className="text-gradient">Motorcycle Convoys.</span>
-              </h2>
-              <p className="mt-3 text-sm md:text-base text-white/75">
-                Replace chaotic WhatsApp groups and ₹25,000+ Bluetooth headsets with one app.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: Navigation,
-                title: "Live Convoy Radar",
-                desc: "Track every rider's live GPS location and speed on one shared map.",
-              },
-              {
-                icon: Radio,
-                title: "Offline Mesh Intercom",
-                desc: "Hands-free group voice over 4G/5G or off-grid 0G mesh with any earphones.",
-              },
-              {
-                icon: ShieldAlert,
-                title: "Automatic Crash SOS",
-                desc: "High-G impact detection with instant WhatsApp & SMS GPS alerts.",
-              },
-            ].map((item, i) => (
-              <Reveal key={item.title} delay={i * 90}>
-                <div className="h-full rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur-md transition-all hover:border-[var(--orange)]/40">
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--orange)]/15 text-[var(--orange)]">
-                    <item.icon size={24} />
-                  </div>
-                  <h3 className="mt-6 font-heading text-xl font-bold text-white">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-white/70">{item.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-10 text-center">
-            <Link
-              to="/features"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--orange)] px-6 py-3 text-sm font-bold text-white transition-transform hover:scale-[1.03]"
-            >
-              Explore all features <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SEE CRUIZR IN ACTION */}
-      <section className="bg-background py-16 md:py-24 border-b border-border">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <Reveal>
-              <div className="text-left">
-                <p className="text-xs font-bold uppercase tracking-[.18em] text-[var(--orange)]">
-                  See it in action
-                </p>
-                <h2 className="mt-3 font-heading text-3xl font-black leading-tight md:text-5xl">
-                  The whole crew. <span className="text-gradient">One shared view.</span>
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                  Track a 50-bike convoy across the ghats or chat hands-free on your Sunday breakfast run.
-                </p>
-                <div className="mt-6 space-y-3">
-                  {[
-                    "Live location & speed for the entire group",
-                    "Works with any helmet & standard earphones",
-                    "Private, invite-only club & women-only rides",
-                  ].map((text) => (
-                    <div key={text} className="flex items-center gap-3 text-sm font-medium text-foreground">
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--orange)]/15 text-[var(--orange)]">
-                        <Check size={14} />
-                      </span>
-                      {text}
-                    </div>
-                  ))}
+        <div className="relative mx-auto max-w-4xl px-5 md:px-8">
+          {/* 3 Short Proof Stats */}
+          <Scroll3DDepth pitch={12}>
+            <div className="grid grid-cols-3 gap-3 sm:gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 backdrop-blur-xl text-center">
+              <div>
+                <div className="font-heading text-xl sm:text-3xl font-black text-[var(--orange)]">0G</div>
+                <div className="mt-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-white/60">
+                  Offline Mesh
                 </div>
               </div>
-            </Reveal>
-            <Reveal delay={150}>
-              <MotionShowcase />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* REAL RIDER TESTIMONIALS */}
-      <section className="bg-background py-16 md:py-20 border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Community Voices"
-              title={<>Trusted by <span className="text-gradient">Indian Riders</span></>}
-            />
-          </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                name: "Vikram S.",
-                club: "Himalayan Rider, Bengaluru",
-                quote: "With CRUIZR's live convoy map and intercom, nobody gets left behind on Nandi Hills runs.",
-              },
-              {
-                name: "Rohan M.",
-                club: "Western Ghats Club, Pune",
-                quote: "Tamhini Ghat has zero signal, and CRUIZR's offline maps and mesh keep our 15-bike convoy connected.",
-              },
-              {
-                name: "Pooja K.",
-                club: "Highway Tourer, Delhi NCR",
-                quote: "The women-only ride option and instant SOS beacon give immense peace of mind on long highway runs.",
-              },
-            ].map((t, idx) => (
-              <Reveal key={t.name} delay={idx * 100}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-border bg-[#f7f7fb] p-6 shadow-sm">
-                  <p className="text-sm md:text-base leading-relaxed text-muted-foreground italic">
-                    “{t.quote}”
-                  </p>
-                  <div className="mt-5 border-t border-border/60 pt-3">
-                    <p className="font-heading font-bold text-foreground text-sm">{t.name}</p>
-                    <p className="text-xs text-[var(--orange)] font-semibold">{t.club}</p>
-                  </div>
+              <div className="border-x border-white/10 px-2">
+                <div className="font-heading text-xl sm:text-3xl font-black text-[#00D2FF]">999</div>
+                <div className="mt-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-white/60">
+                  Rider Convoys
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* HOW CRUIZR WORKS */}
-      <section className="bg-dark text-white py-16 md:py-20 border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="3 Simple Steps"
-              title={<>How CRUIZR <span className="text-gradient">Works</span></>}
-            />
-          </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                title: "Create or Join a Ride",
-                desc: "Pick your route or join a convoy with a private 6-digit code.",
-              },
-              {
-                step: "02",
-                title: "Connect Intercom & Radar",
-                desc: "Put on your earphones for hands-free voice and live GPS tracking.",
-              },
-              {
-                step: "03",
-                title: "Ride Safe Anywhere",
-                desc: "Stay connected even offline with 0G mesh and automatic Crash SOS.",
-              },
-            ].map((s, idx) => (
-              <Reveal key={s.step} delay={idx * 100}>
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md h-full">
-                  <div className="text-3xl font-black text-[var(--orange)]">{s.step}</div>
-                  <h3 className="mt-3 font-heading text-lg font-bold text-white">{s.title}</h3>
-                  <p className="mt-2 text-xs md:text-sm text-white/70 leading-relaxed">{s.desc}</p>
+              </div>
+              <div>
+                <div className="font-heading text-xl sm:text-3xl font-black text-emerald-400">₹0</div>
+                <div className="mt-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-white/60">
+                  Free Forever
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
+            </div>
+          </Scroll3DDepth>
 
-      {/* FAQ SECTION */}
-      <section className="bg-background py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-4 md:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="FAQ"
-              title={
-                <>
-                  Quick <span className="text-gradient">Answers</span>
-                </>
-              }
-            />
-          </Reveal>
+          {/* Centered Final CTA */}
+          <Scroll3DDepth pitch={14} className="mt-14 text-center">
+            <h2 className="font-heading text-3xl sm:text-5xl font-black tracking-tight text-white">
+              Ready to <span className="text-gradient">Ride Together?</span>
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-sm sm:text-base text-white/65">
+              Every new download gets a <strong className="text-emerald-400">FREE 7-Day CRUIZR PRO Pass</strong> — no card or ₹25k helmet hardware needed.
+            </p>
+            <div className="mt-7 flex justify-center">
+              <WaitlistForm />
+            </div>
+            <div className="mt-5">
+              <Link
+                to="/features"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--orange)] hover:underline"
+              >
+                Explore all features <ArrowRight size={14} />
+              </Link>
+            </div>
+          </Scroll3DDepth>
 
-          <Reveal delay={150}>
-            <div className="mt-10 rounded-2xl border border-border bg-card p-6 md:p-8">
-              <Accordion type="single" collapsible className="w-full space-y-3">
-                <AccordionItem value="item-1" className="border-b border-border/50">
-                  <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)]">
+          {/* Compact FAQ (matches FAQPage JSON-LD schema) */}
+          <Scroll3DDepth pitch={14} className="mt-16">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 backdrop-blur-md">
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="font-heading text-base sm:text-lg font-bold text-white">
+                  Quick Answers
+                </h3>
+                <Link
+                  to="/faq"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[var(--orange)] hover:underline"
+                >
+                  All FAQs <ArrowRight size={12} />
+                </Link>
+              </div>
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1" className="border-b border-white/10">
+                  <AccordionTrigger className="text-sm sm:text-base font-semibold text-white hover:text-[var(--orange)]">
                     Does CRUIZR work without a Bluetooth headset?
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed text-sm">
+                  <AccordionContent className="text-sm text-white/65 leading-relaxed">
                     Yes. CRUIZR works with any standard wired or Bluetooth earphones you already own.
                   </AccordionContent>
                 </AccordionItem>
-
-                <AccordionItem value="item-2" className="border-b border-border/50">
-                  <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)]">
+                <AccordionItem value="item-2" className="border-b border-white/10">
+                  <AccordionTrigger className="text-sm sm:text-base font-semibold text-white hover:text-[var(--orange)]">
                     Does it work offline without mobile network?
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed text-sm">
-                    Yes. CruizrMesh keeps rider-to-rider intercom running off-grid (0G), and offline maps let you navigate zero-signal zones.
+                  <AccordionContent className="text-sm text-white/65 leading-relaxed">
+                    Yes. CruizrMesh keeps rider-to-rider intercom running off-grid (0G), and offline maps keep navigation available in zero-signal zones.
                   </AccordionContent>
                 </AccordionItem>
-
-                <AccordionItem value="item-3" className="border-b border-border/50">
-                  <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)]">
-                    How does Crash SOS work?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed text-sm">
-                    High-G impact sensors detect sudden crashes and dispatch your live GPS pin via WhatsApp and SMS to emergency contacts.
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-4" className="border-b-0">
-                  <AccordionTrigger className="text-base font-semibold hover:text-[var(--orange)]">
+                <AccordionItem value="item-3" className="border-b-0">
+                  <AccordionTrigger className="text-sm sm:text-base font-semibold text-white hover:text-[var(--orange)]">
                     Is CRUIZR free to use?
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed text-sm">
-                    Yes, CRUIZR has a Free Forever starter pack with live GPS HUD, 7-rider convoys, crash alerts, and weekly cloud intercom minutes.
+                  <AccordionContent className="text-sm text-white/65 leading-relaxed">
+                    Yes. The Free Forever starter pack includes live GPS HUD, 7-rider convoys, crash alerts, virtual garage, and 15 weekly cloud intercom minutes.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
-              <div className="mt-6 pt-4 border-t border-border/50 text-center">
-                <Link to="/faq" className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--orange)] hover:underline">
-                  View all FAQs <ArrowRight size={14} />
-                </Link>
-              </div>
             </div>
-          </Reveal>
+          </Scroll3DDepth>
         </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="relative overflow-hidden bg-dark py-16 md:py-24">
-        <div
-          className="absolute inset-0"
-          style={{ background: "var(--gradient-radial)" }}
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-4xl px-4 text-center md:px-8">
-          <Reveal>
-            <h2 className="font-heading text-4xl font-black leading-tight text-white md:text-6xl">
-              Never Cruise <span className="text-gradient">Alone.</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base md:text-lg text-white/70">
-              Download CRUIZR on Android today and ride with your crew.
-            </p>
-            <div className="mt-10 flex justify-center">
-              <WaitlistForm />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      </Scroll3DSection>
     </>
   );
 }
