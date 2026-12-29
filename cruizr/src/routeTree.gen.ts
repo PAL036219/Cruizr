@@ -12,11 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BikeIntercomAppRouteImport } from './routes/bike-intercom-app'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as GroupRideTrackingRouteImport } from './routes/group-ride-tracking'
+import { Route as MotorcycleClubsIndiaRouteImport } from './routes/motorcycle-clubs-india'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -37,6 +40,11 @@ const SlugRoute = SlugRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BikeIntercomAppRoute = BikeIntercomAppRouteImport.update({
+  id: '/bike-intercom-app',
+  path: '/bike-intercom-app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -62,6 +70,16 @@ const FeaturesRoute = FeaturesRouteImport.update({
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupRideTrackingRoute = GroupRideTrackingRouteImport.update({
+  id: '/group-ride-tracking',
+  path: '/group-ride-tracking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotorcycleClubsIndiaRoute = MotorcycleClubsIndiaRouteImport.update({
+  id: '/motorcycle-clubs-india',
+  path: '/motorcycle-clubs-india',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -99,11 +117,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/about': typeof AboutRoute
+  '/bike-intercom-app': typeof BikeIntercomAppRoute
   '/contact': typeof ContactRoute
   '/delete-account': typeof DeleteAccountRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/feedback': typeof FeedbackRoute
+  '/group-ride-tracking': typeof GroupRideTrackingRoute
+  '/motorcycle-clubs-india': typeof MotorcycleClubsIndiaRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -115,11 +136,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/about': typeof AboutRoute
+  '/bike-intercom-app': typeof BikeIntercomAppRoute
   '/contact': typeof ContactRoute
   '/delete-account': typeof DeleteAccountRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/feedback': typeof FeedbackRoute
+  '/group-ride-tracking': typeof GroupRideTrackingRoute
+  '/motorcycle-clubs-india': typeof MotorcycleClubsIndiaRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -132,11 +156,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/about': typeof AboutRoute
+  '/bike-intercom-app': typeof BikeIntercomAppRoute
   '/contact': typeof ContactRoute
   '/delete-account': typeof DeleteAccountRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/feedback': typeof FeedbackRoute
+  '/group-ride-tracking': typeof GroupRideTrackingRoute
+  '/motorcycle-clubs-india': typeof MotorcycleClubsIndiaRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
@@ -150,11 +177,14 @@ export interface FileRouteTypes {
     | '/'
     | '/$slug'
     | '/about'
+    | '/bike-intercom-app'
     | '/contact'
     | '/delete-account'
     | '/faq'
     | '/features'
     | '/feedback'
+    | '/group-ride-tracking'
+    | '/motorcycle-clubs-india'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -166,11 +196,14 @@ export interface FileRouteTypes {
     | '/'
     | '/$slug'
     | '/about'
+    | '/bike-intercom-app'
     | '/contact'
     | '/delete-account'
     | '/faq'
     | '/features'
     | '/feedback'
+    | '/group-ride-tracking'
+    | '/motorcycle-clubs-india'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -182,11 +215,14 @@ export interface FileRouteTypes {
     | '/'
     | '/$slug'
     | '/about'
+    | '/bike-intercom-app'
     | '/contact'
     | '/delete-account'
     | '/faq'
     | '/features'
     | '/feedback'
+    | '/group-ride-tracking'
+    | '/motorcycle-clubs-india'
     | '/pricing'
     | '/privacy'
     | '/roadmap'
@@ -199,11 +235,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SlugRoute: typeof SlugRoute
   AboutRoute: typeof AboutRoute
+  BikeIntercomAppRoute: typeof BikeIntercomAppRoute
   ContactRoute: typeof ContactRoute
   DeleteAccountRoute: typeof DeleteAccountRoute
   FaqRoute: typeof FaqRoute
   FeaturesRoute: typeof FeaturesRoute
   FeedbackRoute: typeof FeedbackRoute
+  GroupRideTrackingRoute: typeof GroupRideTrackingRoute
+  MotorcycleClubsIndiaRoute: typeof MotorcycleClubsIndiaRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -233,6 +272,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bike-intercom-app': {
+      id: '/bike-intercom-app'
+      path: '/bike-intercom-app'
+      fullPath: '/bike-intercom-app'
+      preLoaderRoute: typeof BikeIntercomAppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -268,6 +314,20 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/group-ride-tracking': {
+      id: '/group-ride-tracking'
+      path: '/group-ride-tracking'
+      fullPath: '/group-ride-tracking'
+      preLoaderRoute: typeof GroupRideTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/motorcycle-clubs-india': {
+      id: '/motorcycle-clubs-india'
+      path: '/motorcycle-clubs-india'
+      fullPath: '/motorcycle-clubs-india'
+      preLoaderRoute: typeof MotorcycleClubsIndiaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -319,11 +379,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
   AboutRoute: AboutRoute,
+  BikeIntercomAppRoute: BikeIntercomAppRoute,
   ContactRoute: ContactRoute,
   DeleteAccountRoute: DeleteAccountRoute,
   FaqRoute: FaqRoute,
   FeaturesRoute: FeaturesRoute,
   FeedbackRoute: FeedbackRoute,
+  GroupRideTrackingRoute: GroupRideTrackingRoute,
+  MotorcycleClubsIndiaRoute: MotorcycleClubsIndiaRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RoadmapRoute: RoadmapRoute,

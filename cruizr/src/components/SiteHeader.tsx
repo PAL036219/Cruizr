@@ -1,260 +1,137 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Menu, X, ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import logo from "../assets/cruizr-logo.svg";
-import { CruizrWordmark } from "./CruizrWordmark";
+import { Menu, X } from "lucide-react";
+import cruizrIcon from "../assets/cruizr-icon.webp";
 
-const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/features", label: "Features" },
-  { to: "/pricing", label: "Pricing" },
-  { to: "/blog", label: "Blog" },
-  { to: "/roadmap", label: "Roadmap" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.cruizr.app";
+
+const NAV_ITEMS = [
+  { href: "/#features", label: "Features" },
+  { href: "/#clubs", label: "Clubs" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
 ] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === "/";
 
-  // Keep header transparent across the entire dark 3D homepage
-  const isTransparent = isHome;
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-        style={{
-          // Transparent on hero, frosted glass once scrolled
-          background: isTransparent
-            ? "transparent"
-            : "oklch(1 0 0 / 70%)",
-          backdropFilter: isTransparent ? "none" : "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: isTransparent ? "none" : "blur(24px) saturate(180%)",
-          boxShadow: isTransparent
-            ? "none"
-            : "0 1px 0 oklch(0 0 0 / 0.06), 0 4px 24px oklch(0 0 0 / 0.04)",
-        }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#F3F4FF]/90 backdrop-blur-md border-b border-[#E3E5F5] shadow-[0_4px_20px_-14px_rgba(17,17,26,0.18)]"
+            : "bg-transparent"
+        }`}
       >
-        {/* Subtle gradient accent line at the very top */}
-        <div
-          className="h-[2px] w-full transition-opacity duration-500"
-          style={{
-            background: "linear-gradient(90deg, var(--orange), var(--cyan), var(--orange))",
-            opacity: isTransparent ? 0 : 1,
-          }}
-          aria-hidden
-        />
-
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
-          {/* ── Logo ── */}
-          <Link to="/" className="flex items-center gap-2.5 group" onClick={() => setOpen(false)}>
-            <div className="relative shrink-0 flex items-center">
-              <img
-                src={logo}
-                alt="CRUIZR"
-                width={34}
-                height={34}
-                className="h-[34px] w-[34px] rounded-xl object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
-              />
-              {/* Subtle glow behind logo on hover */}
-              <div className="absolute inset-0 rounded-xl bg-[var(--orange)]/0 transition-all duration-300 group-hover:bg-[var(--orange)]/10 group-hover:blur-md" />
-            </div>
-            <div className="flex flex-col justify-center select-none">
-              <CruizrWordmark
-                className="h-[22px] w-auto transition-opacity duration-300"
-                isLight={isTransparent}
-              />
-              <span
-                className="text-[7.5px] font-bold uppercase tracking-[0.24em] transition-colors duration-300 mt-[3px] leading-none"
-                style={{ color: isTransparent ? "rgba(255,255,255,0.6)" : "var(--muted-foreground)" }}
-              >
-                never cruise alone
-              </span>
-            </div>
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 md:px-8">
+          {/* Left: Official CRUIZR app icon + wordmark */}
+          <Link
+            to="/"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-xl pr-2"
+            aria-label="CRUIZR Home"
+          >
+            <img
+              src={cruizrIcon}
+              alt="CRUIZR app icon"
+              width={38}
+              height={38}
+              className="h-9 w-9 rounded-[10px] object-contain shadow-sm"
+            />
+            <span className="font-sans text-[17px] font-extrabold tracking-[0.04em] text-[#111111]">
+              CRUIZR
+            </span>
           </Link>
 
-          {/* ── Desktop Nav — Floating Pill ── */}
+          {/* Center: Clean nav links */}
           <nav
-            className="hidden md:flex items-center gap-1 rounded-full px-1.5 py-1 transition-all duration-500"
-            style={{
-              background: isTransparent
-                ? "oklch(1 0 0 / 8%)"
-                : "oklch(0.97 0.005 260 / 80%)",
-              backdropFilter: isTransparent ? "blur(12px)" : "none",
-              border: isTransparent
-                ? "1px solid oklch(1 0 0 / 12%)"
-                : "1px solid oklch(0.92 0.01 260 / 60%)",
-            }}
+            aria-label="Main navigation"
+            className="hidden md:flex items-center gap-8"
           >
-            {NAV.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className="relative rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-300"
-                style={{
-                  color: isTransparent ? "rgba(255,255,255,0.7)" : "var(--muted-foreground)",
-                }}
-                activeProps={{
-                  className: "!text-white",
-                  style: {
-                    color: "#fff",
-                    background: "var(--orange)",
-                    boxShadow: "0 2px 8px oklch(0.7 0.19 40 / 0.3)",
-                  },
-                }}
-                activeOptions={{ exact: n.to === "/" }}
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={isHome ? item.href.replace("/", "") : item.href}
+                className="text-[15px] font-medium text-[#525663] transition-colors hover:text-[#111111] focus:outline-none focus-visible:underline"
               >
-                {n.label}
-              </Link>
+                {item.label}
+              </a>
             ))}
           </nav>
 
-          {/* ── CTA Button ── */}
+          {/* Right: Black Download pill */}
           <div className="hidden md:block">
             <a
-              href="https://play.google.com/store/apps/details?id=com.cruizr.app"
+              href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2 text-sm font-semibold text-white transition-all duration-300 hover:shadow-[0_8px_24px_oklch(0.7_0.19_40/0.35)]"
-              style={{
-                background: "linear-gradient(135deg, var(--orange) 0%, #ff8f5c 100%)",
-              }}
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#111111] px-7 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3F4FF]"
             >
-              <span className="relative z-10">Download now</span>
-              <ArrowRight size={14} className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5" />
-              {/* Shimmer sweep on hover */}
-              <span
-                className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                aria-hidden
-              />
+              Download
             </a>
           </div>
 
-          {/* ── Mobile Menu Toggle ── */}
-          <motion.button
-            className="relative z-50 grid h-10 w-10 place-items-center rounded-xl md:hidden transition-colors duration-300"
-            style={{
-              color: isTransparent || open ? "#fff" : "var(--foreground)",
-              background: open ? "var(--orange)" : "transparent",
-            }}
-            aria-label="Toggle menu"
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
             onClick={() => setOpen((v) => !v)}
-            whileTap={{ scale: 0.9 }}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#111111] shadow-sm border border-[#E3E5F5] md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
           >
-            <AnimatePresence mode="wait">
-              {open ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X size={20} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Menu size={20} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </header>
 
-      {/* ── Mobile Full-Screen Overlay ── */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 md:hidden"
+      {/* Mobile Drawer Menu */}
+      {open && (
+        <div className="fixed inset-0 z-40 bg-[#F3F4FF] pt-24 px-6 pb-10 flex flex-col justify-between md:hidden">
+          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={isHome ? item.href.replace("/", "") : item.href}
+                onClick={() => setOpen(false)}
+                className="flex h-14 items-center rounded-2xl px-4 text-2xl font-serif font-semibold text-[#111111] hover:bg-white transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex h-14 w-full items-center justify-center rounded-full bg-[#111111] text-base font-semibold text-white"
           >
-            {/* Backdrop blur */}
-            <div className="absolute inset-0 bg-[var(--navy)]/95 backdrop-blur-xl" />
+            Get it on Google Play
+          </a>
+        </div>
+      )}
 
-            {/* Nav content */}
-            <div className="relative flex h-full flex-col items-center justify-center gap-2 px-8">
-              {NAV.map((n, i) => (
-                <motion.div
-                  key={n.to}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ delay: i * 0.08, duration: 0.4, ease: "easeOut" }}
-                  className="w-full max-w-sm"
-                >
-                  <Link
-                    to={n.to}
-                    onClick={() => setOpen(false)}
-                    className="group flex items-center justify-between rounded-2xl px-6 py-4 text-2xl font-bold text-white/80 transition-all hover:bg-white/5 hover:text-white"
-                    activeProps={{
-                      className: "!text-[var(--orange)] bg-white/5",
-                    }}
-                    activeOptions={{ exact: n.to === "/" }}
-                  >
-                    {n.label}
-                    <ArrowRight
-                      size={20}
-                      className="text-white/20 transition-all group-hover:text-[var(--orange)] group-hover:translate-x-1"
-                    />
-                  </Link>
-                </motion.div>
-              ))}
-
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ delay: NAV.length * 0.08, duration: 0.4, ease: "easeOut" }}
-                className="mt-6 w-full max-w-sm"
-              >
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.cruizr.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-full bg-[var(--orange)] py-4 text-base font-bold text-white shadow-[0_8px_32px_oklch(0.7_0.19_40/0.4)]"
-                >
-                  Download now
-                  <ArrowRight size={16} />
-                </a>
-              </motion.div>
-
-              {/* Tagline at bottom */}
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="absolute bottom-8 text-xs font-medium uppercase tracking-widest text-white/20"
-              >
-                Never cruise alone
-              </motion.p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Spacer so content doesn't hide behind fixed header (except on home page where hero is full screen) */}
-      {!isHome && <div className="h-[66px]" />}
+      {!isHome && <div className="h-20" />}
     </>
   );
 }

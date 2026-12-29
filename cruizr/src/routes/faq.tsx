@@ -1,12 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { HeadContent } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
-import { SectionHeading } from "../components/SectionHeading";
+import { PLAY_STORE_URL, SeoFinalCta } from "../components/SeoPageBlocks";
 
 // Add new questions and answers to this array!
 // They will automatically appear on the page AND in the SEO data for AI bots.
@@ -22,7 +22,7 @@ const faqs = [
   {
     question: "Is CRUIZR free to use?",
     answer:
-      "Yes. CRUIZR offers a Free Tier (Starter Pack) that is ₹0 / Free Forever. It includes Turn-by-Turn GPS HUD, 7-rider convoys, 15 free voice minutes per week over cloud relay, native emergency crash SOS, and a virtual bike garage. Paid upgrades include the 24-Hour Day Pass (₹49), CRUIZR PRO (₹159/mo), and EXPEDITION (₹379/mo) with Road Captain priority and All-India offline maps.",
+      "Yes. CRUIZR offers a Free Starter plan at ₹0 with live GPS convoy tracking, crash detection SOS, Rider Left Behind alerts, My Riding Map, My Garage reminders, and clubs. Paid upgrades include the ₹49 Day Pass and Pro at ₹159/month.",
   },
   {
     question: "Is CRUIZR available on Android and iOS?",
@@ -324,7 +324,7 @@ const faqs = [
   {
     question: "Does CRUIZR have a premium plan or ads?",
     answer:
-      "CRUIZR is free to use forever with our Free Starter Pack. For power riders and clubs, we offer three upgrade tiers: the 24-Hour Day Pass (₹49) for weekend warriors, CRUIZR PRO (₹159/mo or ₹1,499/yr) with unlimited CruizrMesh and 999-rider convoys, and EXPEDITION (₹379/mo or ₹4,499/yr) with Road Captain Priority PTT and All-India offline 3D maps. For the full breakdown, visit our pricing page.",
+      "CRUIZR is free to start with our Free Starter plan (₹0). For unlimited offline intercom, offline maps, and Leader Bhai Pro perks, you can grab a ₹49 Day Pass or upgrade to Pro at ₹159/month.",
   },
 ];
 
@@ -334,13 +334,31 @@ export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       {
-        title: "Frequently Asked Questions | CRUIZR Motorcycle App",
+        title: "CRUIZR FAQ — Offline Bike Intercom & Group Ride Help",
       },
       {
         name: "description",
         content:
-          "Got questions about CRUIZR? Learn how to find riding partners, use the free intercom, track motorcycle trips, and more on India's #1 motorcycle app.",
+          "Answers about CRUIZR's offline bike intercom app, live GPS group tracking, crash SOS, motorcycle clubs India & pricing. iOS coming soon.",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: "CRUIZR FAQ — Offline Bike Intercom & Group Ride Help" },
+      {
+        property: "og:description",
+        content:
+          "Everything Indian riders ask about CRUIZR: offline intercom, zero hardware cost, live GPS tracking, clubs, and pricing.",
+      },
+      { property: "og:url", content: "https://www.cruizr.in/faq" },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://www.cruizr.in/og-cruizr.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "CRUIZR FAQ — Offline Bike Intercom & Group Ride Help" },
+      {
+        name: "twitter:description",
+        content:
+          "Answers about CRUIZR's offline bike intercom, group tracking, crash SOS & pricing.",
+      },
+      { name: "twitter:image", content: "https://www.cruizr.in/og-cruizr.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.cruizr.in/faq" }],
     scripts: [
@@ -348,16 +366,27 @@ export const Route = createFileRoute("/faq")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "@id": "https://www.cruizr.in/faq/#faq",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.cruizr.in/" },
+                { "@type": "ListItem", position: 2, name: "FAQ", item: "https://www.cruizr.in/faq" },
+              ],
             },
-          })),
+            {
+              "@type": "FAQPage",
+              "@id": "https://www.cruizr.in/faq/#faq",
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
         }),
       },
     ],
@@ -366,33 +395,72 @@ export const Route = createFileRoute("/faq")({
 
 function FAQPage() {
   return (
-    <>
-      <HeadContent />
-      <div className="mx-auto max-w-4xl px-4 py-24 md:px-8">
-        <SectionHeading
-          title="Frequently Asked Questions"
-          subtitle="Everything you need to know about CRUIZR"
-
-        />
-        <div className="mt-12 text-left">
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`item-${index}`}
-                className="rounded-xl border border-white/10 bg-white/5 px-6"
+    <div className="bg-[#F3F4FF] text-[#111111]">
+      <section className="pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className="mx-auto max-w-4xl px-5 md:px-8">
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FF6A00] border border-[#E6E7F5] shadow-sm">
+              Rider Help Center
+            </span>
+            <h1 className="mt-5 font-serif text-4xl font-bold text-[#111111] sm:text-5xl md:text-6xl">
+              Frequently Asked Questions
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-base text-[#5F636E] sm:text-lg">
+              Everything you need to know about CRUIZR&apos;s offline bike intercom, group ride tracking, crash SOS, clubs, and pricing.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3 text-xs font-semibold">
+              <Link
+                to="/bike-intercom-app"
+                className="rounded-full bg-white px-4 py-2 text-[#111111] border border-[#E3E5F5] hover:border-[#FF6A00]"
               >
-                <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-4 leading-relaxed">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+                Offline Intercom Guide
+              </Link>
+              <Link
+                to="/group-ride-tracking"
+                className="rounded-full bg-white px-4 py-2 text-[#111111] border border-[#E3E5F5] hover:border-[#FF6A00]"
+              >
+                Group Ride Tracking
+              </Link>
+              <Link
+                to="/motorcycle-clubs-india"
+                className="rounded-full bg-white px-4 py-2 text-[#111111] border border-[#E3E5F5] hover:border-[#FF6A00]"
+              >
+                Motorcycle Clubs India
+              </Link>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-white"
+              >
+                Get it on Google Play <ArrowRight size={12} />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-12 rounded-[28px] bg-white p-6 sm:p-9 shadow-card border border-[#E6E7F5]">
+            <Accordion type="single" collapsible className="w-full">
+              {faqs.map((faq, index) => (
+                <AccordionItem
+                  key={index}
+                  value={`item-${index}`}
+                  className={
+                    index === faqs.length - 1 ? "border-b-0" : "border-b border-[#E6E7F5]"
+                  }
+                >
+                  <AccordionTrigger className="py-5 text-left text-base font-semibold text-[#111111] hover:text-[#FF6A00] hover:no-underline [&>svg]:text-[#111111]">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-5 text-[15px] leading-relaxed text-[#5F636E]">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
-      </div>
-    </>
+      </section>
+      <SeoFinalCta />
+    </div>
   );
 }

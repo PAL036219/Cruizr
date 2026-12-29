@@ -69,40 +69,37 @@ export const Route = createFileRoute("/blog/")({
     const posts = loaderData?.posts || [];
     return {
       meta: [
-        { title: "CRUIZR Biker Blog — Motorcycle Route Guides, Reviews & Rider Tips" },
+        { title: "CRUIZR Blog — Bike Intercom & Group Ride Guides" },
         {
           name: "description",
           content:
-            "Curated motorcycle route guides, weekend ride itineraries, biker club tips, and bike reviews across India. Never cruise alone with CRUIZR.",
+            "Guides on offline bike intercoms, group ride planning, motorcycle clubs in India, and rider safety from CRUIZR.",
         },
         {
           name: "keywords",
           content:
-            "motorcycle blog India, bike rides Bangalore, Mumbai Pune bike rides, Himalayan 440 review, motorcycle intercom app, motorcycle club India",
+            "bike intercom app, offline intercom, group ride tracking, motorcycle clubs India, bike ride planner app, CRUIZR blog",
         },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-        { property: "og:title", content: "CRUIZR Biker Blog — Motorcycle Route Guides, Reviews & Rider Tips" },
+        { property: "og:title", content: "CRUIZR Blog — Bike Intercom & Group Ride Guides" },
         {
           property: "og:description",
           content:
-            "Curated motorcycle route guides, weekend ride itineraries, biker club tips, and bike reviews across India.",
+            "Guides on offline bike intercoms, group ride planning, and motorcycle clubs across India.",
         },
         { property: "og:url", content: "https://www.cruizr.in/blog" },
         { property: "og:type", content: "website" },
         { property: "og:locale", content: "en_IN" },
-        {
-          property: "og:image",
-          content:
-            "https://storage.googleapis.com/gpt-engineer-file-uploads/3xuYR1aDiFRPPjvXP3CgYQXGxhr1/social-images/social-1783841341750-Cruizr_Logo.webp",
-        },
+        { property: "og:image", content: "https://www.cruizr.in/og-cruizr.png" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:site", content: "@cruizrapp" },
-        { name: "twitter:title", content: "CRUIZR Biker Blog — Motorcycle Guides & Route Reviews" },
+        { name: "twitter:title", content: "CRUIZR Blog — Bike Intercom & Group Ride Guides" },
         {
           name: "twitter:description",
           content:
-            "Curated motorcycle route guides, weekend ride itineraries, and rider community articles from CRUIZR.",
+            "Motorcycle route guides, offline intercom tips, and group riding playbooks from CRUIZR.",
         },
+        { name: "twitter:image", content: "https://www.cruizr.in/og-cruizr.png" },
       ],
       links: [{ rel: "canonical", href: "https://www.cruizr.in/blog" }],
       scripts: [
@@ -161,26 +158,51 @@ function BlogIndexPage() {
     });
   }, [posts, search, selectedCategory]);
 
+  const DRAFT_OUTLINES = [
+    {
+      title: "Best bike intercom options in India",
+      targetKeyword: "bike intercom app / helmet intercom alternative",
+      outline: [
+        "1. Real cost of equipping a 10-bike club (~₹35,000 per hardware unit vs phone intercom)",
+        "2. How offline phone-to-phone intercom bridges zero-signal mountain & ghat stretches",
+        "3. Wired vs Bluetooth earphones inside full-face helmets on Indian highways",
+      ],
+    },
+    {
+      title: "How to plan a group bike ride",
+      targetKeyword: "group ride app / bike ride planner app",
+      outline: [
+        "1. Setting meetup points, fuel stops & departure rules without WhatsApp clutter",
+        "2. Inviting the crew with one convoy code & assigning Lead / Sweep roles",
+        "3. Keeping track of pace on highway runs & using Instant Ride for quick sprints",
+      ],
+    },
+    {
+      title: "What to do when a rider is left behind",
+      targetKeyword: "bike group tracking app / live location group ride",
+      outline: [
+        "1. Why blind intersections & toll plazas break Indian convoys apart",
+        "2. Using Rider Left Behind alerts before separation grows past safe distance",
+        "3. Checking in via offline intercom or Crash Detection SOS if a bike stops",
+      ],
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#F3F4FF] text-[#111111]">
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-dark py-20 md:py-28">
-        <div
-          className="absolute inset-0"
-          style={{ background: "var(--gradient-radial)" }}
-          aria-hidden="true"
-        />
+      <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="relative mx-auto max-w-5xl px-4 text-center md:px-8">
           <Reveal>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--orange)] backdrop-blur">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E6E7F5] bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#FF6A00] shadow-sm">
               <BookOpen className="h-3.5 w-3.5" />
-              <span>CRUIZR Chronicles</span>
+              <span>CRUIZR Journal</span>
             </div>
-            <h1 className="font-heading text-4xl font-black text-white sm:text-5xl md:text-6xl">
-              Rider Routes, Reviews & <span className="text-gradient">Guides</span>
+            <h1 className="font-serif text-4xl font-bold text-[#111111] sm:text-5xl md:text-6xl">
+              Rider Routes, Guides &amp; Playbooks
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-white/70 md:text-lg">
-              Curated weekend runs, intercom guides, safety tips, and motorbike news straight from India's riding community.
+            <p className="mx-auto mt-4 max-w-2xl text-base text-[#5F636E] md:text-lg">
+              Curated weekend runs, offline intercom guides, group ride safety tips, and motorcycle club stories across India.
             </p>
           </Reveal>
 
@@ -188,13 +210,13 @@ function BlogIndexPage() {
           <Reveal delay={150}>
             <div className="mx-auto mt-8 max-w-md">
               <div className="relative flex items-center">
-                <Search className="absolute left-4 h-5 w-5 text-muted-foreground pointer-events-none" />
+                <Search className="absolute left-4 h-5 w-5 text-[#5F636E] pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search rides, bikes, routes..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full rounded-full border border-white/10 bg-white/5 py-3 pl-12 pr-4 text-sm text-white placeholder-white/40 backdrop-blur outline-none transition focus:border-[var(--orange)] focus:ring-1 focus:ring-[var(--orange)]"
+                  className="w-full rounded-full border border-[#E3E5F5] bg-white py-3.5 pl-12 pr-4 text-sm text-[#111111] placeholder-[#6B7080] shadow-sm outline-none transition focus:border-[#111111]"
                 />
               </div>
             </div>
@@ -206,11 +228,12 @@ function BlogIndexPage() {
               {categories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                     selectedCategory === cat
-                      ? "bg-[var(--orange)] text-white shadow-lg shadow-[var(--orange)]/30"
-                      : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#111111] text-white"
+                      : "bg-white text-[#5F636E] border border-[#E3E5F5] hover:text-[#111111]"
                   }`}
                 >
                   {cat}
@@ -221,34 +244,78 @@ function BlogIndexPage() {
         </div>
       </section>
 
-      {/* ARTICLES GRID */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+      {/* STARTER DRAFT OUTLINES (Explicitly marked Draft — Not Published) */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 md:px-8">
+        <div className="rounded-[28px] bg-white p-6 sm:p-8 border border-[#E6E7F5] shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="inline-block rounded-full bg-[#FF6A00]/12 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FF6A00]">
+                Editorial Pipeline · Draft Outlines
+              </span>
+              <h2 className="mt-2 font-serif text-2xl font-bold text-[#111111] sm:text-3xl">
+                Upcoming Guides (Draft Outlines)
+              </h2>
+            </div>
+            <p className="text-xs text-[#5F636E]">
+              Structured outlines ready for full articles — not published yet.
+            </p>
+          </div>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {DRAFT_OUTLINES.map((draft) => (
+              <article
+                key={draft.title}
+                className="rounded-2xl bg-[#F3F4FF] p-5 border border-[#E3E5F5]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    Draft Outline
+                  </span>
+                  <span className="text-[11px] font-medium text-[#5F636E] truncate">
+                    {draft.targetKeyword}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-serif text-xl font-bold text-[#111111]">
+                  {draft.title}
+                </h3>
+                <ul className="mt-3 space-y-1.5 text-xs text-[#5F636E] leading-relaxed">
+                  {draft.outline.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PUBLISHED ARTICLES GRID */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 pt-4 md:px-8 md:pb-24">
         {filteredPosts.length === 0 ? (
           <div className="py-20 text-center">
-            <Compass className="mx-auto h-12 w-12 text-muted-foreground/40 animate-pulse" />
-            <h3 className="mt-4 text-lg font-semibold text-foreground">No articles found</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <Compass className="mx-auto h-12 w-12 text-[#5F636E]/50" />
+            <h3 className="mt-4 text-lg font-semibold text-[#111111]">No articles found</h3>
+            <p className="mt-1 text-sm text-[#5F636E]">
               Try searching for something else or reset your category filter.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSearch("");
                 setSelectedCategory("All");
               }}
-              className="mt-4 inline-flex items-center rounded-full bg-[var(--orange)] px-5 py-2 text-xs font-semibold text-white"
+              className="mt-4 inline-flex h-11 items-center rounded-full bg-[#111111] px-6 text-xs font-semibold text-white"
             >
               Reset Filters
             </button>
           </div>
         ) : (
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPosts.map((post, idx) => (
-              <Reveal key={post.slug} delay={idx * 60}>
-                <article className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition-all duration-300 hover:border-[var(--orange)]/40 hover:bg-white/[0.08] hover:shadow-xl hover:shadow-[var(--orange)]/5">
+              <Reveal key={post.slug} delay={idx * 40}>
+                <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#E6E7F5] bg-white p-6 shadow-card transition-transform duration-300 hover:-translate-y-0.5">
                   <div>
-                    {/* Meta header */}
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
-                      <span className="rounded-full bg-[var(--orange)]/10 px-2.5 py-0.5 font-medium text-[var(--orange)]">
+                    <div className="flex items-center justify-between text-xs text-[#5F636E]">
+                      <span className="rounded-full bg-[#FF6A00]/12 px-2.5 py-0.5 font-semibold text-[#FF6A00]">
                         {post.category}
                       </span>
                       <div className="flex items-center gap-1">
@@ -257,8 +324,7 @@ function BlogIndexPage() {
                       </div>
                     </div>
 
-                    {/* Title */}
-                    <h2 className="mt-4 font-heading text-xl font-bold leading-snug text-foreground transition group-hover:text-[var(--orange)]">
+                    <h2 className="mt-4 font-serif text-xl font-bold leading-snug text-[#111111] transition group-hover:text-[#FF6A00]">
                       <Link
                         to="/blog/$postSlug"
                         params={{ postSlug: post.slug }}
@@ -268,16 +334,14 @@ function BlogIndexPage() {
                       </Link>
                     </h2>
 
-                    {/* Excerpt */}
                     {post.metaDesc && (
-                      <p className="mt-3 line-clamp-3 text-sm text-muted-foreground leading-relaxed">
+                      <p className="mt-3 line-clamp-3 text-sm text-[#5F636E] leading-relaxed">
                         {post.metaDesc}
                       </p>
                     )}
                   </div>
 
-                  {/* Footer / CTA */}
-                  <div className="mt-6 flex items-center justify-between border-t border-white/5 pt-4 text-xs text-muted-foreground">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#E6E7F5] pt-4 text-xs text-[#5F636E]">
                     <div className="flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5" />
                       <span>{post.date}</span>
@@ -286,7 +350,7 @@ function BlogIndexPage() {
                     <Link
                       to="/blog/$postSlug"
                       params={{ postSlug: post.slug }}
-                      className="inline-flex items-center gap-1 font-semibold text-[var(--orange)] transition group-hover:translate-x-1"
+                      className="inline-flex items-center gap-1 font-semibold text-[#111111] transition group-hover:text-[#FF6A00] group-hover:translate-x-0.5"
                     >
                       <span>Read Guide</span>
                       <ArrowRight className="h-3.5 w-3.5" />

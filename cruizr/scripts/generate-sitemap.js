@@ -6,16 +6,19 @@ const SITE_URL = 'https://www.cruizr.in';
 // List your static routes here
 const staticPages = [
   '/',
+  '/bike-intercom-app',
+  '/group-ride-tracking',
+  '/motorcycle-clubs-india',
+  '/faq',
+  '/blog',
   '/features',
   '/about',
   '/contact',
   '/pricing',
-  '/blog',
   '/feedback',
   '/roadmap',
   '/privacy',
   '/terms',
-  '/faq',
   // City Pages
   '/motorcycle-app-delhi',
   '/motorcycle-app-bangalore',
