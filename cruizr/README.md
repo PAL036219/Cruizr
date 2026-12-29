@@ -57,4 +57,4 @@ npx nitro deploy --prebuilt
 | Your Roads Turn ORANGE (My Riding Map) | `src/assets/07-orange-map-panel.png` |
 | My Garage (Service, PUC, RC, Insurance) | `src/assets/08-garage-panel.png` |
 
-Also note: the **Clubs** WhatsApp CTA currently links to `https://api.whatsapp.com/send?text=...` so no placeholder phone number is exposed. Add your official WhatsApp number (`https://wa.me/91XXXXXXXXXX?text=...`) in `src/routes/index.tsx` when ready.
+The **Clubs** WhatsApp CTA is wired to `https://wa.me/918587007902`.

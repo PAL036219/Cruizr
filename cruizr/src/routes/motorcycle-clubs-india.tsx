@@ -16,7 +16,7 @@ const PAGE_DESC =
   "Join 42+ motorcycle clubs across India on CRUIZR. Plan group rides, track convoys live, chat offline & run daily challenges. Free on Android.";
 
 const WHATSAPP_CLUB_URL =
-  "https://api.whatsapp.com/send?text=Hi%20CRUIZR%20team%2C%20I%20want%20to%20bring%20my%20riding%20club%20to%20CRUIZR!";
+  "https://wa.me/918587007902?text=Hi%20CRUIZR%20team%2C%20I%20want%20to%20bring%20my%20riding%20club%20to%20CRUIZR!";
 
 const FAQS: SeoFaqItem[] = [
   {
